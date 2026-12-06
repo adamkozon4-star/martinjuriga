@@ -1730,3 +1730,7 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 #faq { padding-block: clamp(5rem, 9vw, 7.5rem); margin-block: clamp(1rem, 3vw, 2rem); }
 #faq::after { right: 6%; }
 @media (max-width: 600px) { #faq::before { inset: 0 8px; border-radius: 30px; } }
+/* FAQ: kontrastnejší nadpis a odkaz na svetlej oranžovej */
+#faq .section-head h2 { color: #1c1c1c; text-shadow: none; }
+#faq .section-head .link { color: #1c1c1c; text-decoration-color: #1c1c1c; }
+#faq .section-head .text-muted { color: #3a2a1d; }
