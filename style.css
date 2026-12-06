@@ -1724,3 +1724,9 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 #faq .faq__item:hover { transform: translateY(-2px); }
 #faq .faq__item { transition: transform .3s var(--ease), background .3s, box-shadow .3s; }
 @media (max-width: 600px) { #faq .faq-bubble { top: -3.2rem; right: -.4rem; width: 70px; } #faq .section-head h2 { font-size: clamp(2.4rem, 11vw, 3rem); } }
+/* FAQ: namiesto vĺn zaoblený panel cez celú šírku obrazovky */
+#faq::before { -webkit-mask: none; mask: none; inset: 0 12px; border-radius: 44px; border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .35); }
+#faq { padding-block: clamp(5rem, 9vw, 7.5rem); margin-block: clamp(1rem, 3vw, 2rem); }
+#faq::after { right: 6%; }
+@media (max-width: 600px) { #faq::before { inset: 0 8px; border-radius: 30px; } }
