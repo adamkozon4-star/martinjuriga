@@ -1691,3 +1691,36 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .post__body .post__more a:hover { color: #f0b47c; }
 .post__more a span { display: block; font-size: .72rem; font-weight: 700; color: var(--page-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .15rem; }
 .contact__photo { -webkit-mask-image: none; mask-image: none; }
+
+/* ===== FAQ: výrazný oranžový pás s vlnami (štýl drive-up v Martinových farbách) ===== */
+#faq { position: relative; isolation: isolate; padding-block: clamp(7rem, 12vw, 10rem); color: #1c1c1c; }
+#faq::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(60% 50% at 15% 20%, rgba(255, 228, 196, .55), transparent 70%),
+    radial-gradient(50% 60% at 90% 85%, rgba(150, 82, 30, .45), transparent 70%),
+    linear-gradient(160deg, #f6c793 0%, #e9a565 38%, #e09a5b 60%, #c47a3b 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40C120 10 240 10 360 34s240 44 360 18 240-50 360-30 240 40 360 26V80H0z'/%3E%3C/svg%3E") top / 100% 70px no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 138px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V34C1320 60 1200 68 1080 46S840 6 720 28 480 74 360 56 120 20 0 40z'/%3E%3C/svg%3E") bottom / 100% 70px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40C120 10 240 10 360 34s240 44 360 18 240-50 360-30 240 40 360 26V80H0z'/%3E%3C/svg%3E") top / 100% 70px no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 138px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V34C1320 60 1200 68 1080 46S840 6 720 28 480 74 360 56 120 20 0 40z'/%3E%3C/svg%3E") bottom / 100% 70px no-repeat; }
+#faq::after { content: "?"; position: absolute; right: 4%; top: 50%; translate: 0 -50%; z-index: -1; font: 900 clamp(16rem, 34vw, 30rem)/1 var(--font); color: rgba(255, 255, 255, .12); pointer-events: none; }
+#faq .eyebrow { color: #1c1c1c; }
+#faq .eyebrow::before { background: #1c1c1c; }
+#faq .section-head h2 { color: #fff; font-size: clamp(2.8rem, 5.5vw, 4.6rem); text-shadow: 0 6px 28px rgba(120, 60, 15, .35); }
+#faq .script-accent { color: #1c1c1c; }
+#faq .section-head .text-muted { color: rgba(28, 28, 28, .8); font-weight: 600; }
+#faq .section-head .link { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); font-weight: 800; }
+#faq .faq__photo { border: 6px solid #fff; box-shadow: 0 30px 60px -25px rgba(90, 45, 10, .6); }
+#faq .faq-bubble { filter: drop-shadow(0 18px 24px rgba(90, 45, 10, .35)); }
+#faq .faq__list { gap: .8rem; }
+#faq .faq__item { background: rgba(28, 26, 24, .92); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 18px 40px -24px rgba(70, 30, 5, .7); }
+#faq .faq__item summary { color: #fbf3ea; }
+#faq .faq__item p { color: rgba(251, 243, 234, .72); }
+#faq .faq__icon { background: rgba(224, 154, 91, .18); }
+#faq .faq__icon::before, #faq .faq__icon::after { background: #f0b47c; }
+#faq .faq__item[open] { background: #fff; border-color: #fff; box-shadow: 0 30px 60px -28px rgba(70, 30, 5, .75); }
+#faq .faq__item[open] summary { color: #1c1c1c; }
+#faq .faq__item[open] p { color: #5e544c; }
+#faq .faq__item[open] .faq__icon { background: #e09a5b; }
+#faq .faq__item[open] .faq__icon::before, #faq .faq__item[open] .faq__icon::after { background: #fff; }
+#faq .faq__item:hover { transform: translateY(-2px); }
+#faq .faq__item { transition: transform .3s var(--ease), background .3s, box-shadow .3s; }
+@media (max-width: 600px) { #faq .faq-bubble { top: -3.2rem; right: -.4rem; width: 70px; } #faq .section-head h2 { font-size: clamp(2.4rem, 11vw, 3rem); } }
