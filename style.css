@@ -1734,3 +1734,31 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 #faq .section-head h2 { color: #1c1c1c; text-shadow: none; }
 #faq .section-head .link { color: #1c1c1c; text-decoration-color: #1c1c1c; }
 #faq .section-head .text-muted { color: #3a2a1d; }
+
+/* ===== O mne: rovnaký oranžový panel ako Časté otázky ===== */
+#o-mne { position: relative; isolation: isolate; padding-block: clamp(5rem, 9vw, 7.5rem); margin-block: clamp(1rem, 3vw, 2rem); color: #1c1c1c; }
+#o-mne::before { content: ""; position: absolute; inset: 0 12px; z-index: -1; border-radius: 44px; border: 1px solid rgba(255, 255, 255, .18);
+  background:
+    radial-gradient(60% 50% at 85% 15%, rgba(255, 228, 196, .55), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(150, 82, 30, .45), transparent 70%),
+    linear-gradient(200deg, #f6c793 0%, #e9a565 38%, #e09a5b 60%, #c47a3b 100%);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .35); }
+@media (max-width: 600px) { #o-mne::before { inset: 0 8px; border-radius: 30px; } }
+#o-mne .eyebrow { color: #1c1c1c; }
+#o-mne .eyebrow::before { background: #1c1c1c; }
+#o-mne h2 { color: #1c1c1c; }
+#o-mne h2 .text-muted { color: #fff; }
+#o-mne .about__copy > p { color: #3a2a1d; }
+#o-mne .about__copy > p strong { color: #1c1c1c; }
+#o-mne .about__block { background: #1c1c1c; }
+#o-mne .about__block::after { background-image: radial-gradient(rgba(224, 154, 91, .35) 1.4px, transparent 1.6px); }
+#o-mne .about__media img { box-shadow: 0 30px 60px -25px rgba(70, 30, 5, .7); }
+#o-mne .about__stat { background: #fff; border-color: #fff; box-shadow: 0 24px 50px -24px rgba(70, 30, 5, .7); }
+#o-mne .about__stat strong { color: #e09a5b; }
+#o-mne .about__stat span { color: #5e544c; }
+#o-mne .about__card { background: rgba(28, 26, 24, .92); border-color: rgba(255, 255, 255, .08); box-shadow: 0 24px 50px -26px rgba(70, 30, 5, .75); }
+#o-mne .signature-img { filter: brightness(0); opacity: .85; }
+#o-mne .btn--dark { background: #1c1c1c; color: #fbf3ea; border-color: #1c1c1c; }
+#o-mne .btn--dark:hover { background: #fff; color: #1c1c1c; }
+#o-mne .side-word { color: rgba(255, 255, 255, .14); -webkit-text-stroke: 0; }
+#o-mne h2 .text-muted { color: #7c4318; }
