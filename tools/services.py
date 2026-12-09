@@ -58,6 +58,7 @@ def nav(home, current=None):
           </div>
         </div>
         <a href="{pre}#o-mne">O mne</a>
+        <a href="/referencie/">Referencie</a>
         <a href="{pre}#faq">Otázky</a>
         <a href="/blog/"{blog_cur}>Články</a>
       </nav>'''

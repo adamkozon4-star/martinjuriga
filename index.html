@@ -91,6 +91,7 @@
           </div>
         </div>
         <a href="#o-mne">O mne</a>
+        <a href="/referencie/">Referencie</a>
         <a href="#faq">Otázky</a>
         <a href="/blog/">Články</a>
       </nav>
@@ -392,14 +393,37 @@
       </div>
     </section>
 
-    <!-- ============ REFERENCIE (zobrazí sa, keď main.js obsahuje recenzie) ============ -->
-    <section class="section" id="referencie" hidden>
+    <!-- ============ REFERENCIE (generuje tools/referencie.js) ============ -->
+    <section class="section" id="referencie">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Referencie</span>
-          <h2>Čo hovoria klienti</h2>
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="eyebrow">Referencie</span>
+            <h2>Čo hovoria klienti</h2>
+          </div>
+          <div class="rating reveal rating--home">
+            <strong class="rating__value">4,8</strong>
+            <div><span class="rating__stars" aria-hidden="true">★★★★★</span><small>9 hodnotení na Google</small></div>
+          </div>
         </div>
-        <div class="reviews" id="reviews-list"></div>
+        <div class="reviews">
+          <article class="review reveal">
+            <div class="review__top"><span class="review__stars" aria-label="5 z 5 hviezdičiek">★★★★★<span class="review__stars-off"></span></span><svg class="review__g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg></div>
+            <p>„Ak hľadáte niekoho, kto robí finančné poradenstvo poctivo, ľudsky a na najvyššej profesionálnej úrovni, ste na správnom mieste. S jeho prácou som maximálne spokojný, všetko mi detailne vysvetlil a nastavil riešenia presne na mieru. Jednoznačne odporúčam.“</p>
+            <footer><span>M</span><div><strong>Marek Ž.</strong><small>Recenzia na Google · október 2026</small></div></footer>
+          </article>
+          <article class="review reveal">
+            <div class="review__top"><span class="review__stars" aria-label="4 z 5 hviezdičiek">★★★★<span class="review__stars-off">★</span></span><svg class="review__g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg></div>
+            <p>„Martin Juriga je skvelý v tom čo robi dokáže každého správne nasmerovať či si začiatočník alebo sa v tom čiastočne vyznáš povie ti tu správnu cestu . Odporúčam každému kto berie svoju budúcnosť vážne .“</p>
+            <footer><span>M</span><div><strong>Maťo</strong><small>Recenzia na Google · október 2026</small></div></footer>
+          </article>
+          <article class="review reveal">
+            <div class="review__top"><span class="review__stars" aria-label="4 z 5 hviezdičiek">★★★★<span class="review__stars-off">★</span></span><svg class="review__g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg></div>
+            <p>„Spokojnosť, oceňujem Martinov pristup a rady. Je veľmi flexibilný a hlavne ľudský. Veľmi mi pomohol zorientovať sa vo financiách a naplánovať potrebné veci. Páči sa mi že počas stretnutí sa vieme pobaviť aj o bežnom živote. Odporúčam 👍“</p>
+            <footer><span>Š</span><div><strong>Šimon G.</strong><small>Recenzia na Google · október 2026</small></div></footer>
+          </article>
+        </div>
+        <p class="reviews__more reveal"><a href="/referencie/" class="link">Všetky referencie <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -698,6 +722,7 @@
           <p class="footer__h">Navigácia</p>
           <a href="#postup">Ako spolupracujeme</a>
           <a href="#o-mne">O mne</a>
+          <a href="/referencie/">Referencie</a>
           <a href="#faq">Časté otázky</a>
           <a href="/blog/">Články</a>
           <a href="#kontakt">Kontakt</a>

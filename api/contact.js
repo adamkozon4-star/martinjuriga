@@ -34,6 +34,7 @@ const PAGES = {
   '/tvrdosin/': 'Tvrdošín',
   '/trstena/': 'Trstená',
   '/hypotekarna-kalkulacka/': 'Hypotekárna kalkulačka',
+  '/referencie/': 'Referencie',
   '/blog/': 'Články',
   '/blog/koniec-fixacie-hypoteky/': 'Článok: Koniec fixácie hypotéky',
   '/blog/hypoteka-orava/': 'Článok: Hypotéka na Orave',
