@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hypotekárna kalkulačka: splátka a koľko si požičať | Martin Juriga</title>
+  <meta name="description" content="Vypočítajte si mesačnú splátku hypotéky, koľko vám banka požičia podľa pravidiel NBS a koľko ušetríte refinancovaním na konci fixácie. Presný prepočet vo viacerých bankách zdarma." />
+  <link rel="canonical" href="https://martinjuriga.sk/hypotekarna-kalkulacka/" />
+  <meta name="theme-color" content="#fbf8f5" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hypotekárna kalkulačka: splátka a koľko si požičať | Martin Juriga" />
+  <meta property="og:description" content="Vypočítajte si mesačnú splátku hypotéky, koľko vám banka požičia podľa pravidiel NBS a koľko ušetríte refinancovaním na konci fixácie. Presný prepočet vo viacerých bankách zdarma." />
+  <meta property="og:url" content="https://martinjuriga.sk/hypotekarna-kalkulacka/" />
+  <meta property="og:image" content="https://martinjuriga.sk/img/og.jpg" />
+  <meta property="og:locale" content="sk_SK" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Vercel Web Analytics a Speed Insights (bez cookies) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Hypotekárna kalkulačka","url":"https://martinjuriga.sk/hypotekarna-kalkulacka/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"sk","description":"Vypočítajte si mesačnú splátku hypotéky, koľko vám banka požičia podľa pravidiel NBS a koľko ušetríte refinancovaním na konci fixácie. Presný prepočet vo viacerých bankách zdarma.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"FinancialService","name":"Martin Juriga – finančné plánovanie","url":"https://martinjuriga.sk/","telephone":"+421915448705"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://martinjuriga.sk/"},{"@type":"ListItem","position":2,"name":"Hypotéky a úvery","item":"https://martinjuriga.sk/hypoteky-a-uvery/"},{"@type":"ListItem","position":3,"name":"Hypotekárna kalkulačka","item":"https://martinjuriga.sk/hypotekarna-kalkulacka/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ako presne počíta kalkulačka, koľko si môžem požičať?","acceptedAnswer":{"@type":"Answer","text":"Používa dve pravidlá Národnej banky Slovenska. Celkový dlh môže byť najviac 8-násobok ročného čistého príjmu (DTI). Splátky všetkých úverov musia byť zvládnuteľné aj pri úroku vyššom o 2 percentuálne body a po odpočítaní životného minima vám musí zostať rezerva (DSTI). Kalkulačka ukáže nižšiu z týchto dvoch súm."}},{"@type":"Question","name":"Prečo mi banka môže schváliť inú sumu?","acceptedAnswer":{"@type":"Answer","text":"Každá banka posudzuje príjem a výdavky trochu inak, napríklad príjem zo živnosti, zo zahraničia či rodičovský príspevok. Rozhoduje aj vek, splatnosť a hodnota nehnuteľnosti zo znaleckého posudku. Kalkulačka je orientačná, presnú sumu vám prepočítam vo viacerých bankách."}},{"@type":"Question","name":"Aký úrok mám zadať?","acceptedAnswer":{"@type":"Answer","text":"Ak už máte ponuku z banky, zadajte jej úrok. Ak nie, nechajte predvolenú hodnotu ako orientačnú. Úroky sa menia a závisia aj od dĺžky fixácie a od toho, či si v banke vezmete účet či poistenie."}},{"@type":"Question","name":"Kedy sa oplatí refinancovať?","acceptedAnswer":{"@type":"Answer","text":"Najčastejšie na konci fixácie, keď môžete prejsť do inej banky bez poplatku. Kalkulačka ukáže rozdiel v splátke pri novom úroku. Oplatí sa začať to riešiť aspoň dva až tri mesiace pred koncom fixácie."}},{"@type":"Question","name":"Koľko stojí presný prepočet?","acceptedAnswer":{"@type":"Answer","text":"Nič. Prepočet vo viacerých bankách aj prvé stretnutie sú pre vás zadarmo. Odmenu mi vypláca banka, s ktorou úver uzatvoríte."}}]}
+  </script>
+</head>
+<body id="top">
+  <div class="page-bg" aria-hidden="true"><div class="page-bg__img"></div></div>
+  <script>
+    // stránka sa vždy otvorí hore: prehliadač si nepamätá starú pozíciu a pri obnovení zahodí #kotvu v adrese
+    (function () {
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var reload = nav ? nav.type === 'reload' || nav.type === 'back_forward' : false;
+        if (location.hash && reload) history.replaceState(null, '', location.pathname + location.search);
+        if (!location.hash) window.scrollTo(0, 0);
+        addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo" aria-label="Martin Juriga – domov">
+        <img class="logo__mark" src="/img/logo-mj.webp" width="305" height="160" alt="" />
+        <span class="logo__text">Martin Juriga<small>Finančné plánovanie</small></span>
+      </a>
+      <nav class="nav" aria-label="Hlavná navigácia">
+        <div class="nav__drop">
+          <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-sluzby">Služby <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav__menu" id="nav-sluzby">
+            <div class="nav__group"><a href="/hypoteky-a-uvery/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><strong>Hypotéky a úvery</strong><small>Kúpa, výstavba, rekonštrukcia</small></span></a><div class="nav__subs"><a href="/refinancovanie/" class="nav__sub"><strong>Refinancovanie</strong><small>nižší úrok a splátka</small></a><a href="/skratenie-uveru/" class="nav__sub"><strong>Skrátenie úveru</strong><small>napr. 15 rokov namiesto 30</small></a><a href="/hypotekarna-kalkulacka/" class="nav__sub"><strong>Hypotekárna kalkulačka</strong><small>splátka a koľko si požičať</small></a></div></div>
+            <a href="/investovanie/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span><strong>Investovanie</strong><small>Pravidelne aj jednorazovo</small></span></a>
+            <a href="/sporenie-pre-deti/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 8 9 5 4 5c0 4 3 7 8 7zM12 10c0-3 2-6 7-6 0 4-3 6-7 6z"/></svg><span><strong>Sporenie pre deti</strong><small>Štart do samostatného života</small></span></a>
+            <a href="/dochodok/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Dôchodok</strong><small>II. a III. pilier</small></span></a>
+            <a href="/zivotne-poistenie/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Životné poistenie</strong><small>Istota pre vás aj rodinu</small></span></a>
+            <a href="/majetkove-poistenie/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 1-4 0"/></svg><span><strong>Majetkové poistenie</strong><small>Byt, dom a domácnosť</small></span></a>
+            <a href="/financny-plan/" class="nav__item"><svg class="nav__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span><strong>Finančný plán</strong><small>Všetky financie v jednom pláne</small></span></a>
+            <a href="/#sluzby" class="nav__all">Prehľad všetkých služieb <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a href="/#o-mne">O mne</a>
+        <a href="/#faq">Otázky</a>
+        <a href="/blog/">Články</a>
+      </nav>
+      <a href="#kontakt" class="btn btn--primary btn--sm header__cta">Konzultácia <span aria-hidden="true">→</span></a>
+      <button class="burger" aria-label="Otvoriť menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ ÚVOD ============ -->
+    <section class="svc-hero svc-hero--calc">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="svc-hero__copy">
+          <ol class="crumbs reveal">
+            <li><a href="/">Domov</a></li>
+            <li><a href="/hypoteky-a-uvery/">Hypotéky a úvery</a></li>
+            <li aria-current="page">Hypotekárna kalkulačka</li>
+          </ol>
+          <h1 class="reveal"><span class="pill h1-kicker"><span class="pill__dot"></span>Hypotéky · Orava a Žilina</span> Hypotekárna kalkulačka</h1>
+          <p class="svc-hero__lead reveal">Vypočítajte si mesačnú splátku, koľko vám banka približne požičia a koľko ušetríte refinancovaním. Keď budete chcieť presné čísla, prepočítam vám ich vo viacerých bankách naraz, zadarmo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KALKULAČKA ============ -->
+    <section class="section section--dark section--panel grain mcalc-section" id="kalkulacka">
+      <div class="hero__glow hero__glow--3" aria-hidden="true"></div>
+      <div class="container calc">
+        <div class="calc__panel reveal" id="mcalc">
+          <div class="calc__controls">
+            <div class="profiles">
+              <span class="profiles__label">Čo chcete vypočítať</span>
+              <div class="profiles__row" role="tablist" aria-label="Typ výpočtu">
+                <button type="button" class="profile is-active" role="tab" aria-selected="true" data-mode="splatka">Splátka<small>hypotéky</small></button>
+                <button type="button" class="profile" role="tab" aria-selected="false" data-mode="limit">Koľko si<small>požičať</small></button>
+                <button type="button" class="profile" role="tab" aria-selected="false" data-mode="refi">Refinan&shy;covanie<small>koniec fixácie</small></button>
+              </div>
+            </div>
+
+            <div class="mcalc__mode" data-mode="splatka">
+            <label class="range">
+              <span class="range__top"><span>Výška úveru</span><output id="mc-o-amount"></output></span>
+              <input type="range" id="mc-amount" min="10000" max="400000" step="1000" value="150000" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Úroková sadzba</span><output id="mc-o-rate"></output></span>
+              <input type="range" id="mc-rate" min="1" max="8" step="0.1" value="3.9" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Splatnosť</span><output id="mc-o-years"></output></span>
+              <input type="range" id="mc-years" min="5" max="30" step="1" value="30" />
+            </label>
+            </div>
+
+            <div class="mcalc__mode" data-mode="limit" hidden>
+              <div class="mcalc__seg" role="radiogroup" aria-label="Počet žiadateľov">
+                <span class="profiles__label">Žiadate</span>
+                <button type="button" class="mcalc__chip" role="radio" aria-checked="false" data-adults="1">sám / sama</button>
+                <button type="button" class="mcalc__chip is-active" role="radio" aria-checked="true" data-adults="2">dvaja</button>
+              </div>
+            <label class="range">
+              <span class="range__top"><span>Čistý mesačný príjem domácnosti</span><output id="mc-o-income"></output></span>
+              <input type="range" id="mc-income" min="500" max="8000" step="50" value="2400" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Počet detí</span><output id="mc-o-kids"></output></span>
+              <input type="range" id="mc-kids" min="0" max="5" step="1" value="0" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Splátky iných úverov mesačne</span><output id="mc-o-debt"></output></span>
+              <input type="range" id="mc-debt" min="0" max="1500" step="10" value="0" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Vek staršieho žiadateľa</span><output id="mc-o-age"></output></span>
+              <input type="range" id="mc-age" min="18" max="60" step="1" value="32" />
+            </label>
+            </div>
+
+            <div class="mcalc__mode" data-mode="refi" hidden>
+            <label class="range">
+              <span class="range__top"><span>Zostatok úveru</span><output id="mc-o-balance"></output></span>
+              <input type="range" id="mc-balance" min="10000" max="300000" step="1000" value="100000" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Úrok po konci fixácie (ponuka banky)</span><output id="mc-o-old"></output></span>
+              <input type="range" id="mc-old" min="1" max="8" step="0.1" value="4.6" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Nový úrok v inej banke</span><output id="mc-o-new"></output></span>
+              <input type="range" id="mc-new" min="1" max="8" step="0.1" value="3.7" />
+            </label>
+            <label class="range">
+              <span class="range__top"><span>Zostávajúca splatnosť</span><output id="mc-o-left"></output></span>
+              <input type="range" id="mc-left" min="3" max="30" step="1" value="22" />
+            </label>
+            </div>
+          </div>
+
+          <div class="calc__result" aria-live="polite">
+            <span class="calc__label" id="mc-label">Mesačná splátka</span>
+            <strong class="calc__total" id="mc-total">–</strong>
+            <div class="calc__legend" id="mc-legend"></div>
+            <a href="#kontakt" class="btn btn--primary btn--block" id="mc-cta">Chcem presný prepočet v bankách <span aria-hidden="true">→</span></a>
+            <small class="calc__note" id="mc-note">Orientačný výpočet. Konečné podmienky určuje banka po posúdení žiadosti, nejde o ponuku úveru.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AKO POČÍTAME ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ako to funguje</span>
+          <h2>Tri pravidlá, podľa ktorých<br />banka požičiava.</h2>
+        </div>
+        <div class="svc-grid">
+          <article class="svc-card svc-card--plain reveal">
+            <h3>DTI: celkový dlh</h3>
+            <p>Všetky vaše úvery spolu môžu byť najviac 8-násobok ročného čistého príjmu. Pri úvere, ktorý presahuje do dôchodku, banky limit znižujú.</p>
+          </article>
+          <article class="svc-card svc-card--plain reveal">
+            <h3>DSTI: mesačné splátky</h3>
+            <p>Splátky musia byť zvládnuteľné aj pri vyššom úroku. Banka odpočíta životné minimum domácnosti a z rozdielu môže na splátky ísť najviac 60 %.</p>
+          </article>
+          <article class="svc-card svc-card--plain reveal">
+            <h3>LTV: vlastné zdroje</h3>
+            <p>Banky bežne požičajú do 80 % hodnoty nehnuteľnosti, v obmedzenom počte prípadov do 90 %. Zvyšok pokryjete z úspor alebo iným zabezpečením.</p>
+          </article>
+        </div>
+        <p class="svc-read reveal">Podrobne: <a href="/blog/kolko-si-mozem-pozicat-hypoteka/">Koľko si môžem požičať na hypotéku? <span aria-hidden="true">→</span></a> · <a href="/blog/koniec-fixacie-hypoteky/">Končí vám fixácia? <span aria-hidden="true">→</span></a> · <a href="/refinancovanie/">Refinancovanie <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container faq">
+        <div class="section-head reveal">
+          <span class="eyebrow">Časté otázky</span>
+          <h2>Otázky ku kalkulačke</h2>
+          <span class="script-accent">rád odpoviem</span>
+          <p class="text-muted">Chcete presné čísla? <a href="#kontakt" class="link">Napíšte mi.</a></p>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal" open>
+            <summary>Ako presne počíta kalkulačka, koľko si môžem požičať?<span class="faq__icon"></span></summary>
+            <p>Používa dve pravidlá Národnej banky Slovenska. Celkový dlh môže byť najviac 8-násobok ročného čistého príjmu (DTI). Splátky všetkých úverov musia byť zvládnuteľné aj pri úroku vyššom o 2 percentuálne body a po odpočítaní životného minima vám musí zostať rezerva (DSTI). Kalkulačka ukáže nižšiu z týchto dvoch súm.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Prečo mi banka môže schváliť inú sumu?<span class="faq__icon"></span></summary>
+            <p>Každá banka posudzuje príjem a výdavky trochu inak, napríklad príjem zo živnosti, zo zahraničia či rodičovský príspevok. Rozhoduje aj vek, splatnosť a hodnota nehnuteľnosti zo znaleckého posudku. Kalkulačka je orientačná, presnú sumu vám prepočítam vo viacerých bankách.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Aký úrok mám zadať?<span class="faq__icon"></span></summary>
+            <p>Ak už máte ponuku z banky, zadajte jej úrok. Ak nie, nechajte predvolenú hodnotu ako orientačnú. Úroky sa menia a závisia aj od dĺžky fixácie a od toho, či si v banke vezmete účet či poistenie.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Kedy sa oplatí refinancovať?<span class="faq__icon"></span></summary>
+            <p>Najčastejšie na konci fixácie, keď môžete prejsť do inej banky bez poplatku. Kalkulačka ukáže rozdiel v splátke pri novom úroku. Oplatí sa začať to riešiť aspoň dva až tri mesiace pred koncom fixácie.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Koľko stojí presný prepočet?<span class="faq__icon"></span></summary>
+            <p>Nič. Prepočet vo viacerých bankách aj prvé stretnutie sú pre vás zadarmo. Odmenu mi vypláca banka, s ktorou úver uzatvoríte.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section section--tight" id="kontakt">
+      <div class="container">
+        <div class="contact grain">
+          <div class="contact__copy">
+            <span class="eyebrow eyebrow--light">Kontakt</span>
+            <h2>Poďme sa<br />porozprávať.</h2>
+            <p>Napíšte mi a do 24 hodín sa vám ozvem.</p>
+            <div class="hand-note" aria-hidden="true">
+              <span>stačí pár riadkov</span>
+              <svg viewBox="0 0 120 70"><path d="M6 10c30-4 62 6 80 26 8 9 13 18 16 26"/><path d="M92 54l10 10 6-14"/></svg>
+            </div>
+            <div class="regions">
+              <span class="regions__label">Klientov mám najmä z</span>
+              <div class="regions__list"><span>Trstená</span><span>Tvrdošín</span><span>Námestovo</span><span>Dolný Kubín</span><span>Žilina</span><span>Bratislava</span><span>osobne aj online celé Slovensko</span></div>
+            </div>
+            <div class="contact__direct">
+              <a href="tel:+421915448705" class="contact__line">
+                <span class="contact__ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span>
+                +421 915 448 705
+              </a>
+              <a href="mailto:martin.juriga@merucompany.sk" class="contact__line">
+                <span class="contact__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                martin.juriga@<wbr />merucompany.sk
+              </a>
+            </div>
+            <img class="contact__photo" src="/img/martin-sedi-800.webp" srcset="/img/martin-sedi-800.webp 800w, /img/martin-sedi-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 420px" width="1064" height="1600" loading="lazy" alt="Martin Juriga" style="object-position:50% 38%" />
+          </div>
+
+          <form class="form" id="contact-form" novalidate>
+            <input type="hidden" name="subject" value="Nový dopyt z webu martinjuriga.sk" />
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Nevypĺňajte" />
+
+            <fieldset class="chips">
+              <legend>S čím vám môžem pomôcť?</legend>
+              <label><input type="radio" name="tema" value="Investície" /><span>Investície</span></label>
+              <label><input type="radio" name="tema" value="Hypotéka" checked /><span>Hypotéka</span></label>
+              <label><input type="radio" name="tema" value="Poistenie" /><span>Poistenie</span></label>
+              <label><input type="radio" name="tema" value="Dôchodok" /><span>Dôchodok</span></label>
+              <label><input type="radio" name="tema" value="Rezerva" /><span>Rezerva</span></label>
+              <label><input type="radio" name="tema" value="II. a III. pilier" /><span>II. a III. pilier</span></label>
+              <label><input type="radio" name="tema" value="Poistenie nehnuteľnosti" /><span>Poistenie nehnuteľnosti</span></label>
+              <label><input type="radio" name="tema" value="PZP" /><span>PZP</span></label>
+            </fieldset>
+
+            <div class="form__row">
+              <label class="field"><span>Meno</span><input type="text" name="meno" required autocomplete="name" /></label>
+              <label class="field"><span>Telefón</span><input type="tel" name="telefon" required autocomplete="tel" /></label>
+            </div>
+            <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" /></label>
+            <label class="field"><span>Správa <em>(nepovinné)</em></span><textarea name="sprava" rows="3"></textarea></label>
+
+            <label class="consent"><input type="checkbox" name="suhlas" required /> <span>Súhlasím so <a href="/ochrana-osobnych-udajov.html" class="link" target="_blank">spracovaním osobných údajov</a> za účelom odpovede na dopyt.</span></label>
+
+            <button type="submit" class="btn btn--primary btn--block">Odoslať <span aria-hidden="true">→</span></button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer grain">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="/" class="logo">
+            <img class="logo__mark" src="/img/logo-mj.webp" width="305" height="160" alt="" />
+            <span class="logo__text">Martin Juriga<small>Finančné plánovanie</small></span>
+          </a>
+          <p>Pomáham ľuďom robiť rozumné rozhodnutia o peniazoch. Jasne, férovo a dlhodobo.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/mjuriga/" target="_blank" rel="noopener" aria-label="Instagram @mjuriga"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+            <a href="https://www.facebook.com/martin.juriga.58/" target="_blank" rel="noopener" aria-label="Facebook Martin Juriga"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          </div>
+        </div>
+
+        <nav class="footer__col" aria-label="Služby">
+          <p class="footer__h">Služby</p>
+          <a href="/hypoteky-a-uvery/">Hypotéky a úvery</a>
+          <a href="/refinancovanie/">Refinancovanie</a>
+          <a href="/skratenie-uveru/">Skrátenie úveru</a>
+          <a href="/investovanie/">Investovanie</a>
+          <a href="/sporenie-pre-deti/">Sporenie pre deti</a>
+          <a href="/dochodok/">Dôchodok</a>
+          <a href="/zivotne-poistenie/">Životné poistenie</a>
+          <a href="/majetkove-poistenie/">Majetkové poistenie</a>
+          <a href="/financny-plan/">Finančný plán</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Navigácia">
+          <p class="footer__h">Navigácia</p>
+          <a href="/#postup">Ako spolupracujeme</a>
+          <a href="/#o-mne">O mne</a>
+          <a href="/#faq">Časté otázky</a>
+          <a href="/blog/">Články</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <div class="footer__col footer__contact">
+          <p class="footer__h">Kontakt</p>
+          <a href="tel:+421915448705">+421 915 448 705</a>
+          <a href="mailto:martin.juriga@merucompany.sk">martin.juriga@merucompany.sk</a>
+          <span>Kedykoľvek, po dohode</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Martin+Juriga+Bernol%C3%A1kova+19%2F13+Trsten%C3%A1" target="_blank" rel="noopener">Kancelária: Bernolákova 19/13, Trstená</a>
+          <span>Orava, Žilina, Bratislava · osobne aj online</span>
+          <a href="#kontakt" class="btn btn--primary btn--sm">Nezáväzná konzultácia <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="footer__word" aria-hidden="true">Martin Juriga</div>
+
+      <div class="footer__legal">
+        <p>Martin Juriga, IČO 56024193, Medzibrodie nad Oravou 136, 026 01 Dolný Kubín, podriadený finančný agent zapísaný v <a href="https://regfap.nbs.sk/" target="_blank" rel="noopener">registri NBS</a> pod č. 277707 v sektoroch poistenia alebo zaistenia, kapitálového trhu, poskytovania úverov, doplnkového dôchodkového sporenia a starobného dôchodkového sporenia, odborná spôsobilosť na strednom stupni. Spolupracuje so spoločnosťou <a href="https://www.merucompany.sk/" target="_blank" rel="noopener">MeruCompany, s. r. o.</a> Informácie na tomto webe majú informatívny charakter a nie sú investičným odporúčaním. Hodnota investície môže stúpať aj klesať. Minulé výnosy nie sú zárukou budúcich výnosov.</p>
+        <div class="footer__bottom">
+          <span>© <span id="year">2026</span> Martin Juriga</span>
+          <a href="/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>
+          <a class="credit" href="https://peakstudio.sk" target="_blank" rel="noopener">Web navrhol a vytvoril Adam Kozon · Peak Studio</a>
+          <a href="#top" class="to-top">Späť hore <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- mobilná lišta -->
+  <div class="mobile-bar">
+    <a href="tel:+421915448705" class="btn btn--ghost-dark">Zavolať</a>
+    <a href="#kontakt" class="btn btn--primary">Konzultácia</a>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

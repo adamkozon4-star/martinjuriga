@@ -1701,3 +1701,15 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .geo-towns a { color: inherit; text-decoration: none; }
 .geo-towns li:has(a):hover { border-color: rgba(224, 154, 91, .55); }
 .geo-towns--plain li:last-child { background: rgba(255, 255, 255, .06); border-color: var(--card-line); color: var(--page-text); }
+/* hypotekárna kalkulačka */
+.mcalc__mode { display: grid; gap: 1.6rem; }
+.mcalc__mode[hidden] { display: none; }
+.mcalc__seg { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.mcalc__seg .profiles__label { margin-right: .4rem; }
+.mcalc__chip { padding: .55rem 1rem; border-radius: 999px; cursor: pointer; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font: 700 .88rem var(--font); transition: background .3s, border-color .3s; }
+.mcalc__chip.is-active { background: var(--blue); border-color: var(--blue); color: #1c1c1c; }
+.mcalc-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.svc-hero--calc .svc-hero__copy { max-width: 46rem; }
+.svc-hero--calc { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.mcalc-teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; padding: 1.2rem 1.4rem; border-radius: 20px; background: rgba(224, 154, 91, .1); border: 1px solid rgba(224, 154, 91, .35); }
+.mcalc-teaser p { margin: 0; color: var(--page-text); font-weight: 600; }

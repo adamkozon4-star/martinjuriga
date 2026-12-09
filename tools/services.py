@@ -28,7 +28,8 @@ SERVICES = [
 # podslužby, ktoré sú v menu pripojené pod hlavnou službou (slug podstránky alebo priamy odkaz)
 SUBS = {
  'hypoteky-a-uvery': [('refinancovanie', 'Refinancovanie', 'nižší úrok a splátka'),
-                      ('skratenie-uveru', 'Skrátenie úveru', 'napr. 15 rokov namiesto 30')],
+                      ('skratenie-uveru', 'Skrátenie úveru', 'napr. 15 rokov namiesto 30'),
+                      ('/hypotekarna-kalkulacka/', 'Hypotekárna kalkulačka', 'splátka a koľko si požičať')],
 }
 SUB_SLUGS = {s for subs in SUBS.values() for s, _, _ in subs}
 def href(slug, home):

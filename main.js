@@ -146,7 +146,7 @@ tabs.forEach((t, i) => {
 const eur = (n) => `${Math.round(n).toLocaleString('sk-SK')} €`;
 const yearsLabel = (n) => `${n} ${n === 1 ? 'rok' : n < 5 ? 'roky' : 'rokov'}`;
 const inputs = { amount: $('#amount'), years: $('#years'), rate: $('#rate') };
-const profiles = $$('.profile');
+const profiles = $$('.profile[data-rate]');
 let shown = 0;
 let raf;
 
@@ -231,6 +231,91 @@ inputs.rate?.addEventListener('input', () => {
 if (inputs.amount) {
   Object.values(inputs).forEach((el) => el.addEventListener('input', calc));
   calc();
+}
+
+/* ---------- hypotekárna kalkulačka (/hypotekarna-kalkulacka/) ----------
+   Orientačné výpočty: splátka, koľko si môžem požičať (DTI 8× ročný príjem, DSTI 60 % po životnom minime
+   pri úroku o 2 p. b. vyššom), refinancovanie. Výsledok sa prenesie do správy vo formulári. */
+const mcalc = $('#mcalc');
+if (mcalc) {
+  const BASE_RATE = 3.9;          // orientačná sadzba pre výpočet limitu
+  const STRESS = 2;               // NBS: splátka musí vyjsť aj pri úroku vyššom o 2 p. b.
+  const ZM = { adult: 285, adult2: 199, kid: 130 }; // životné minimum, zaokrúhlené
+  const v = (id) => +$('#mc-' + id).value;
+  const pct = (n) => `${String(Math.round(n * 10) / 10).replace('.', ',')} %`;
+  const pmt = (P, rate, years) => { const r = rate / 100 / 12, n = years * 12; return r ? (P * r) / (1 - (1 + r) ** -n) : P / n; };
+  const pv = (pay, rate, years) => { const r = rate / 100 / 12, n = years * 12; return r ? (pay * (1 - (1 + r) ** -n)) / r : pay * n; };
+  const fmt = { amount: eur, balance: eur, income: eur, debt: eur, rate: pct, old: pct, new: pct, years: yearsLabel, left: yearsLabel, age: (n) => `${n} rokov`, kids: (n) => String(n) };
+  let mode = 'splatka', adults = 2, summary = '';
+  const row = (label, value, cls = 'muted') => `<span><i class="dot dot--${cls}"></i>${label} <b>${value}</b></span>`;
+
+  const run = () => {
+    $$('input[type="range"]', mcalc).forEach((el) => {
+      el.style.setProperty('--fill', `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
+      const out = $('#mc-o-' + el.id.slice(3));
+      if (out) out.textContent = (fmt[el.id.slice(3)] || String)(+el.value);
+    });
+    let label, total, legend;
+    if (mode === 'splatka') {
+      const P = v('amount'), rate = v('rate'), years = v('years');
+      const m = pmt(P, rate, years);
+      label = 'Mesačná splátka';
+      total = eur(m);
+      legend = row('Celkovo zaplatíte', eur(m * years * 12)) + row('Z toho úroky', eur(m * years * 12 - P), 'blue');
+      summary = `Kalkulačka – splátka: úver ${eur(P)}, úrok ${pct(rate)}, splatnosť ${yearsLabel(years)}, splátka ${eur(m)} mesačne.`;
+    } else if (mode === 'limit') {
+      const income = v('income'), kids = v('kids'), debt = v('debt'), age = v('age');
+      const years = Math.max(5, Math.min(30, 65 - age));
+      const zm = ZM.adult + (adults === 2 ? ZM.adult2 : 0) + ZM.kid * kids;
+      const payMax = Math.max(0, (income - zm) * 0.6 - debt);
+      const byDsti = pv(payMax, BASE_RATE + STRESS, years);
+      const byDti = 8 * 12 * income;
+      const max = Math.max(0, Math.floor(Math.min(byDsti, byDti) / 1000) * 1000);
+      label = 'Banka vám približne požičia až';
+      total = eur(max);
+      legend = row(`Splátka pri ${pct(BASE_RATE)} na ${yearsLabel(years)}`, eur(pmt(max, BASE_RATE, years)))
+        + row('Nehnuteľnosť pri 80 % LTV do', eur(max / 0.8), 'blue')
+        + row('Vlastné zdroje (20 %)', eur((max / 0.8) * 0.2))
+        + row('Rozhoduje pravidlo', byDsti < byDti ? 'splátky (DSTI)' : 'celkový dlh (DTI)');
+      summary = `Kalkulačka – koľko si požičať: príjem domácnosti ${eur(income)} mesačne, žiadatelia ${adults}, deti ${kids}, iné splátky ${eur(debt)}, vek ${age} rokov. Orientačne ${eur(max)}.`;
+    } else {
+      const B = v('balance'), oldR = v('old'), newR = v('new'), left = v('left');
+      const a = pmt(B, oldR, left), b = pmt(B, newR, left);
+      const save = a - b;
+      label = save >= 0 ? 'Mesačne ušetríte' : 'Splátka by stúpla o';
+      total = eur(Math.abs(save));
+      legend = row('Splátka pri ponuke vašej banky', eur(a)) + row('Splátka v novej banke', eur(b), 'blue') + row(`Za ${yearsLabel(left)} spolu`, eur(Math.abs(save) * left * 12));
+      summary = `Kalkulačka – refinancovanie: zostatok ${eur(B)}, ponuka banky ${pct(oldR)}, nový úrok ${pct(newR)}, zostáva ${yearsLabel(left)}. Rozdiel v splátke ${eur(save)} mesačne.`;
+    }
+    $('#mc-label').textContent = label;
+    $('#mc-total').textContent = total;
+    $('#mc-legend').innerHTML = legend;
+  };
+
+  $$('.profile[data-mode]', mcalc).forEach((btn) => btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    $$('.profile[data-mode]', mcalc).forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', b === btn); });
+    $$('.mcalc__mode', mcalc).forEach((m) => { m.hidden = m.dataset.mode !== mode; });
+    run();
+  }));
+  $$('.mcalc__chip', mcalc).forEach((btn) => btn.addEventListener('click', () => {
+    adults = +btn.dataset.adults;
+    $$('.mcalc__chip', mcalc).forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-checked', b === btn); });
+    run();
+  }));
+  $$('input[type="range"]', mcalc).forEach((el) => el.addEventListener('input', run));
+  // výsledok ide do správy vo formulári, aby Martin videl, čo si klient počítal
+  $('#mc-cta').addEventListener('click', () => {
+    const f = $('#kontakt form');
+    if (f) {
+      const t = $('input[name="tema"][value="Hypotéka"]', f);
+      if (t) t.checked = true;
+      const msg = $('textarea[name="sprava"]', f);
+      if (msg) msg.value = `${summary}\nChcem presný prepočet vo viacerých bankách.`;
+    }
+    track('Kalkulacka', { rezim: mode });
+  });
+  run();
 }
 
 /* ---------- referencie ---------- */

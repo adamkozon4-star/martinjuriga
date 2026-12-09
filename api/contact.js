@@ -33,6 +33,7 @@ const PAGES = {
   '/dolny-kubin/': 'Dolný Kubín',
   '/tvrdosin/': 'Tvrdošín',
   '/trstena/': 'Trstená',
+  '/hypotekarna-kalkulacka/': 'Hypotekárna kalkulačka',
   '/blog/': 'Články',
   '/blog/koniec-fixacie-hypoteky/': 'Článok: Koniec fixácie hypotéky',
   '/blog/hypoteka-orava/': 'Článok: Hypotéka na Orave',
