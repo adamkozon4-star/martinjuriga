@@ -7,7 +7,7 @@ SITE = 'https://martinjuriga.sk'
 MONTHS = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra']
 
 ARTICLES = [  # najnovší hore; draft=True: stránka existuje, ale nie je v zozname ani v sitemap a má noindex
-    dict(slug='kolko-si-mozem-pozicat-hypoteka', draft=True,
+    dict(slug='kolko-si-mozem-pozicat-hypoteka',
          title='Koľko si môžem požičať na hypotéku? Pravidlá 2026 | Martin Juriga',
          h1='Koľko si môžem požičať na hypotéku? Pravidlá v roku 2026',
          card='DTI, DSTI a LTV po ľudsky, príklad výpočtu, čo znižuje schválenú sumu a čo sa mení od roku 2027.',

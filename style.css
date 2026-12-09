@@ -1123,6 +1123,8 @@ body { background: transparent; color: var(--page-text); }
 .page-bg__img { position: absolute; left: 50%; top: 0; height: max(135vh, calc(100vw * 890 / 1600)); aspect-ratio: 1600 / 890;
   background: url("/img/hory.svg") center / cover no-repeat;
   transform: translate(-50%, calc(var(--bp, 0) * (100vh - 100%))); will-change: transform; }
+/* na mobile ľahká 19 KB verzia namiesto 760 KB SVG (rýchlejšie načítanie a vykresľovanie) */
+@media (max-width: 900px) { .page-bg__img { background-image: url("/img/hory.webp"); } }
 .page-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, transparent 55%, rgba(0, 0, 0, .35)); }
 
 /* stránka má svetlý text, karty tmavý */
@@ -1691,3 +1693,6 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .post__body .post__more a:hover { color: #f0b47c; }
 .post__more a span { display: block; font-size: .72rem; font-weight: 700; color: var(--page-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .15rem; }
 .contact__photo { -webkit-mask-image: none; mask-image: none; }
+
+/* úvodná stránka: najnovšie články (karty bez obrázka) */
+.post-card h3 { color: var(--page-text); font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.25; margin: 0; }

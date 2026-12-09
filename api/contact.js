@@ -29,6 +29,11 @@ const PAGES = {
   '/zivotne-poistenie/': 'Životné poistenie',
   '/majetkove-poistenie/': 'Majetkové poistenie',
   '/financny-plan/': 'Finančný plán',
+  '/blog/': 'Články',
+  '/blog/koniec-fixacie-hypoteky/': 'Článok: Koniec fixácie hypotéky',
+  '/blog/hypoteka-orava/': 'Článok: Hypotéka na Orave',
+  '/blog/audit-poistnych-zmluv/': 'Článok: Audit poistných zmlúv',
+  '/blog/kolko-si-mozem-pozicat-hypoteka/': 'Článok: Koľko si môžem požičať',
 };
 
 // Formulár smie prísť len z týchto webov (prehliadač posiela hlavičku Origin vždy)
@@ -121,11 +126,10 @@ export default async function handler(req, res) {
   if (!meno || !telefon || !body.suhlas) return res.status(400).json({ ok: false, error: 'required' });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'email' });
 
-  // spam (odkazy, azbuka) ticho zahodíme – robotovi tvrdíme, že prešiel
-  if ([meno, sprava].some((v) => LINK_RE.test(v) || CYRILLIC_RE.test(v))) {
-    console.warn('spam zahodený', { ip });
-    return res.status(200).json({ ok: true });
-  }
+  // odkazy a azbuka býval spam, ale môže ich poslať aj skutočný klient (napr. odkaz na inzerát),
+  // preto správu nezahadzujeme, iba ju v predmete označíme
+  const suspicious = [meno, sprava].some((v) => LINK_RE.test(v) || CYRILLIC_RE.test(v));
+  if (suspicious) console.warn('možný spam, doručujem s označením', { ip });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ ok: false, error: 'config' });
@@ -156,7 +160,7 @@ export default async function handler(req, res) {
       from: FROM,
       to: TO,
       ...(BCC.length ? { bcc: BCC } : {}),
-      subject: `Nový dopyt: ${tema} – ${meno}`,
+      subject: `${suspicious ? '[možný spam] ' : ''}Nový dopyt: ${tema} – ${meno}`,
       html: layout(inner, `Dopyt prišiel cez kontaktný formulár na <a href="${SITE}" style="color:#7e756d">martinjuriga.sk</a>.`),
       text,
       ...(email ? { reply_to: email } : {}),

@@ -4,6 +4,21 @@ const PHONE = '+421 915 448 705';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+/* ---------- meranie: telefonáty a dopyty ----------
+   Udalosti idú do Vercel Web Analytics (bez cookies) a do Google Analytics, ak je na stránke gtag. */
+const track = (name, data = {}) => {
+  const props = { stranka: location.pathname, ...data };
+  try { if (window.va) window.va('event', { name, data: props }); } catch {}
+  try { if (window.gtag) window.gtag('event', name, props); } catch {}
+};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+  if (!a) return;
+  const tel = a.getAttribute('href').startsWith('tel:');
+  const miesto = a.closest('.mobile-bar') ? 'mobilna lista' : a.closest('.hero, .svc-hero') ? 'uvod' : a.closest('.footer') ? 'paticka' : 'stranka';
+  track(tel ? 'Telefonat' : 'Email', { miesto });
+});
+
 /* ---------- header a mobilné menu ---------- */
 const header = $('.header');
 const burger = $('.burger');
@@ -12,7 +27,7 @@ const mobileBar = $('.mobile-bar');
 const onScroll = () => {
   const y = window.scrollY;
   header.classList.toggle('is-scrolled', y > 20);
-  if (mobileBar) mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.7);
+  if (mobileBar) mobileBar.classList.add('is-visible');
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -275,6 +290,7 @@ form?.addEventListener('submit', async (e) => {
     });
     const ok = res.ok && (await res.json()).ok === true;
     if (!ok) throw new Error('send failed');
+    track('Dopyt', { tema: data.tema || '' });
     form.reset();
     status.textContent = '';
     setSent(true);

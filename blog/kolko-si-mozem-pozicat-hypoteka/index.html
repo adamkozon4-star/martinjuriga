@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96" />
   <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Koľko si môžem požičať na hypotéku? Pravidlá 2026 | Martin Juriga" />
@@ -41,15 +41,6 @@
 </head>
 <body id="top">
   <div class="page-bg" aria-hidden="true"><div class="page-bg__img"></div></div>
-  <!-- úvodná animácia: logo sa vykreslí zľava doprava, raz za návštevu -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro__inner">
-      <img class="intro__mark" src="/img/logo-mj-big.webp" width="1068" height="560" alt="" />
-      <div class="intro__name"><span>Martin Juriga</span></div>
-      <div class="intro__tag"><span>Finančné plánovanie</span></div>
-      <div class="intro__bar"><i></i></div>
-    </div>
-  </div>
   <script>
     // stránka sa vždy otvorí hore: prehliadač si nepamätá starú pozíciu a pri obnovení zahodí #kotvu v adrese
     (function () {
@@ -61,14 +52,6 @@
         if (!location.hash) window.scrollTo(0, 0);
         addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });
       } catch (e) {}
-    })();
-    (function () {
-      var d = document.documentElement, seen = false;
-      try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
-      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('no-intro'); return; }
-      d.classList.add('intro-on');
-      setTimeout(function () { d.classList.add('intro-out'); }, 1900);
-      setTimeout(function () { d.classList.remove('intro-on'); d.classList.add('no-intro'); }, 2700);
     })();
   </script>
 

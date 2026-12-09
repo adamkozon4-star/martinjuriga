@@ -54,15 +54,6 @@
 <body id="top">
   <div class="page-bg" aria-hidden="true"><div class="page-bg__img"></div></div>
 <!-- @partial:intro -->
-  <!-- úvodná animácia: logo sa vykreslí zľava doprava, raz za návštevu -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro__inner">
-      <img class="intro__mark" src="/img/logo-mj-big.webp" width="1068" height="560" alt="" />
-      <div class="intro__name"><span>Martin Juriga</span></div>
-      <div class="intro__tag"><span>Finančné plánovanie</span></div>
-      <div class="intro__bar"><i></i></div>
-    </div>
-  </div>
   <script>
     // stránka sa vždy otvorí hore: prehliadač si nepamätá starú pozíciu a pri obnovení zahodí #kotvu v adrese
     (function () {
@@ -74,14 +65,6 @@
         if (!location.hash) window.scrollTo(0, 0);
         addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });
       } catch (e) {}
-    })();
-    (function () {
-      var d = document.documentElement, seen = false;
-      try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
-      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('no-intro'); return; }
-      d.classList.add('intro-on');
-      setTimeout(function () { d.classList.add('intro-out'); }, 1900);
-      setTimeout(function () { d.classList.remove('intro-on'); d.classList.add('no-intro'); }, 2700);
     })();
   </script>
 <!-- /@partial:intro -->
@@ -126,7 +109,7 @@
           <p class="hero__lead reveal">Veľa ľudí má vo financiách chaos: zmluvy, ktorým nerozumejú, a žiadny plán. Investície, hypotéky, poistenie aj dôchodok spolu dáme do poriadku, aby ste mali vo financiách pokoj.</p>
           <div class="hero__actions reveal">
             <a href="#kontakt" class="btn btn--primary">Nezáväzná konzultácia <span aria-hidden="true">→</span></a>
-            <a href="#postup" class="btn btn--outline">Ako pracujem</a>
+            <a href="tel:+421915448705" class="btn btn--outline">+421 915 448 705</a>
           </div>
           <ul class="hero__trust reveal">
             <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prvé stretnutie zdarma</li>
@@ -540,6 +523,37 @@
       </div>
     </section>
 <!-- /@partial:mapa -->
+    <!-- ============ ČLÁNKY ============ -->
+    <section class="section" id="clanky">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Články</span>
+          <h2>Najnovšie články</h2>
+          <p class="text-muted">Hypotéky, poistenie a investovanie vysvetlené po ľudsky. <a href="/blog/" class="link">Všetky články →</a></p>
+        </div>
+        <div class="post-grid">
+          <a class="post-card post-card--home reveal" href="/blog/koniec-fixacie-hypoteky/">
+            <span class="post-card__tag">Hypotéky</span>
+            <h3>Končí vám fixácia hypotéky? Čo robiť krok za krokom</h3>
+            <p>Kedy začať riešiť refixáciu, ako porovnať ponuky a kedy sa oplatí refinancovať.</p>
+            <span class="post-card__more">Čítať článok <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="post-card post-card--home reveal" href="/blog/kolko-si-mozem-pozicat-hypoteka/">
+            <span class="post-card__tag">Hypotéky</span>
+            <h3>Koľko si môžem požičať na hypotéku? Pravidlá v roku 2026</h3>
+            <p>DTI, DSTI a LTV po ľudsky, príklad výpočtu a čo sa mení od roku 2027.</p>
+            <span class="post-card__more">Čítať článok <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="post-card post-card--home reveal" href="/blog/hypoteka-orava/">
+            <span class="post-card__tag">Hypotéky</span>
+            <h3>Hypotéka na Orave: ako kúpiť byt alebo dom v Dolnom Kubíne, Námestove a Tvrdošíne</h3>
+            <p>Vlastné zdroje, starší dom, pozemok, list vlastníctva a postup krok za krokom.</p>
+            <span class="post-card__more">Čítať článok <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FAQ ============ -->
     <section class="section" id="faq">
       <div class="container faq">
