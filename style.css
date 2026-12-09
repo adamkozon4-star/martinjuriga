@@ -1727,3 +1727,4 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .rating small { color: var(--page-muted); font-size: .9rem; }
 .section-head--row { max-width: none; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
 .rating--home { margin-top: 0; }
+.review footer img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
