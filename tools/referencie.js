@@ -12,13 +12,15 @@ const REVIEW_LINK = 'https://g.page/r/CSP4a2bRfWK2EAE/review';
 const RATING = { value: '4,8', count: 9 }; // všetky hodnotenia vrátane tých bez textu
 
 const REVIEWS = [
-  { name: 'Marek Ž.', img: 'marek.png', stars: 5, when: 'október 2026', home: true, text: 'Ak hľadáte niekoho, kto robí finančné poradenstvo poctivo, ľudsky a na najvyššej profesionálnej úrovni, ste na správnom mieste. S jeho prácou som maximálne spokojný, všetko mi detailne vysvetlil a nastavil riešenia presne na mieru. Jednoznačne odporúčam.' },
-  { name: 'Miroslav J.', img: 'miroslav.png', stars: 5, when: 'október 2026', text: 'Som veľmi spokojný s pristupom, ochotou a celkovou spoluprácou. Všetko mi bolo trpezlivo a zrozumiteľne vysvetlené, vždy som dostal odpoveď na svoje otázky a cítil som, že mi naozaj chce pomôcť. Veľmi si vážim jeho ľudský pristup, profesionalitu a spoľahlivosť. Určite odporúčam a ďakujem za skvelú spoluprácu!' },
+  { name: 'Marek Žubor', img: 'marek.png', stars: 5, when: 'október 2026', home: true, text: 'Ak hľadáte niekoho, kto robí finančné poradenstvo poctivo, ľudsky a na najvyššej profesionálnej úrovni, ste na správnom mieste. S jeho prácou som maximálne spokojný, všetko mi detailne vysvetlil a nastavil riešenia presne na mieru. Jednoznačne odporúčam.' },
+  { name: 'Miroslav Juriga', img: 'miroslav.png', stars: 5, when: 'október 2026', text: 'Som veľmi spokojný s pristupom, ochotou a celkovou spoluprácou. Všetko mi bolo trpezlivo a zrozumiteľne vysvetlené, vždy som dostal odpoveď na svoje otázky a cítil som, že mi naozaj chce pomôcť. Veľmi si vážim jeho ľudský pristup, profesionalitu a spoľahlivosť. Určite odporúčam a ďakujem za skvelú spoluprácu!' },
   { name: 'Maťo', img: 'mato.jpg', stars: 4, when: 'október 2026', home: true, text: 'Martin Juriga je skvelý v tom čo robi dokáže každého správne nasmerovať či si začiatočník alebo sa v tom čiastočne vyznáš povie ti tu správnu cestu . Odporúčam každému kto berie svoju budúcnosť vážne .' },
-  { name: 'Šimon G.', img: 'simon.png', stars: 4, when: 'október 2026', home: true, text: 'Spokojnosť, oceňujem Martinov pristup a rady. Je veľmi flexibilný a hlavne ľudský. Veľmi mi pomohol zorientovať sa vo financiách a naplánovať potrebné veci. Páči sa mi že počas stretnutí sa vieme pobaviť aj o bežnom živote. Odporúčam 👍' },
-  { name: 'Adam M.', img: 'adam.png', stars: 5, when: 'november 2026', text: 'Som s ním spokojný je ochotný a komunikatívny urcite ho odporúčam' },
-  { name: 'Riso M.', img: 'riso.png', stars: 5, when: 'október 2026', text: 'Maximálna spokojnost s pánom Jurigom, je rychly, ustretovy a vybavi aj nemožné 😊' },
-  { name: 'Filip J.', img: 'filip.png', stars: 5, when: 'november 2026', text: 'So službou som velmi spokojný a nemenil by som.' },
+  { name: 'Šimon Greštiak', img: 'simon.png', stars: 4, when: 'október 2026', home: true, text: 'Spokojnosť, oceňujem Martinov pristup a rady. Je veľmi flexibilný a hlavne ľudský. Veľmi mi pomohol zorientovať sa vo financiách a naplánovať potrebné veci. Páči sa mi že počas stretnutí sa vieme pobaviť aj o bežnom živote. Odporúčam 👍' },
+  { name: 'Adam Miškovič', img: 'adam.png', stars: 5, when: 'november 2026', text: 'Som s ním spokojný je ochotný a komunikatívny urcite ho odporúčam' },
+  { name: 'Riso Maretta', img: 'riso.png', stars: 5, when: 'október 2026', text: 'Maximálna spokojnost s pánom Jurigom, je rychly, ustretovy a vybavi aj nemožné 😊' },
+  { name: 'Filip Juriga', img: 'filip.png', stars: 5, when: 'november 2026', text: 'So službou som velmi spokojný a nemenil by som.' },
+  { name: 'Beáta Alžbeta', img: 'beata.png', stars: 5, when: 'november 2026', text: '' },
+  { name: 'Lucián Eugen', img: 'lucian.jpg', stars: 5, when: 'november 2026', text: '' },
 ];
 
 const rd = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
@@ -29,7 +31,7 @@ const GOOGLE_G = '<svg class="review__g" viewBox="0 0 24 24" aria-hidden="true">
 const stars = (n) => `<span class="review__stars" aria-label="${n} z 5 hviezdičiek">${'★'.repeat(n)}<span class="review__stars-off">${'★'.repeat(5 - n)}</span></span>`;
 const card = (r, ind) => `${ind}<article class="review reveal">
 ${ind}  <div class="review__top">${stars(r.stars)}${GOOGLE_G}</div>
-${ind}  <p>„${esc(r.text)}“</p>
+${ind}  ${r.text ? `<p>„${esc(r.text)}“</p>` : '<p class="review__empty">Hodnotenie bez komentára</p>'}
 ${ind}  <footer>${r.img ? `<img src="/img/recenzie/${r.img}" alt="" width="40" height="40" loading="lazy" />` : `<span>${esc(r.name.charAt(0))}</span>`}<div><strong>${esc(r.name)}</strong><small>Recenzia na Google · ${r.when}</small></div></footer>
 ${ind}</article>`;
 
