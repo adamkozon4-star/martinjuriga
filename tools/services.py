@@ -29,7 +29,8 @@ SERVICES = [
 SUBS = {
  'hypoteky-a-uvery': [('refinancovanie', 'Refinancovanie', 'nižší úrok a splátka'),
                       ('skratenie-uveru', 'Skrátenie úveru', 'napr. 15 rokov namiesto 30'),
-                      ('/hypotekarna-kalkulacka/', 'Hypotekárna kalkulačka', 'splátka a koľko si požičať')],
+                      ('/hypotekarna-kalkulacka/', 'Hypotekárna kalkulačka', 'splátka a koľko si požičať'),
+                      ('/strazca-fixacie/', 'Strážca fixácie', 'ozvem sa pred koncom fixácie')],
 }
 SUB_SLUGS = {s for subs in SUBS.values() for s, _, _ in subs}
 def href(slug, home):

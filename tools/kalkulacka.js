@@ -29,7 +29,7 @@ const range = (id, label, min, max, step, value) => `            <label class="r
             </label>`;
 
 const BODY = `    <!-- ============ ÚVOD ============ -->
-    <section class="svc-hero svc-hero--calc">
+    <section class="svc-hero svc-hero--calc svc-hero--tool">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container">
         <div class="svc-hero__copy">
@@ -45,8 +45,7 @@ const BODY = `    <!-- ============ ÚVOD ============ -->
     </section>
 
     <!-- ============ KALKULAČKA ============ -->
-    <section class="section section--dark section--panel grain mcalc-section" id="kalkulacka">
-      <div class="hero__glow hero__glow--3" aria-hidden="true"></div>
+    <section class="section mcalc-section" id="kalkulacka">
       <div class="container calc">
         <div class="calc__panel reveal" id="mcalc">
           <div class="calc__controls">
@@ -117,7 +116,7 @@ ${range('left', 'Zostávajúca splatnosť', 3, 30, 1, 22)}
             <p>Banky bežne požičajú do 80 % hodnoty nehnuteľnosti, v obmedzenom počte prípadov do 90 %. Zvyšok pokryjete z úspor alebo iným zabezpečením.</p>
           </article>
         </div>
-        <p class="svc-read reveal">Podrobne: <a href="/blog/kolko-si-mozem-pozicat-hypoteka/">Koľko si môžem požičať na hypotéku? <span aria-hidden="true">→</span></a> · <a href="/blog/koniec-fixacie-hypoteky/">Končí vám fixácia? <span aria-hidden="true">→</span></a> · <a href="/refinancovanie/">Refinancovanie <span aria-hidden="true">→</span></a></p>
+        <p class="svc-read reveal">Podrobne: <a href="/blog/kolko-si-mozem-pozicat-hypoteka/">Koľko si môžem požičať na hypotéku? <span aria-hidden="true">→</span></a> · <a href="/blog/koniec-fixacie-hypoteky/">Končí vám fixácia? <span aria-hidden="true">→</span></a> · <a href="/refinancovanie/">Refinancovanie <span aria-hidden="true">→</span></a> · <a href="/strazca-fixacie/">Strážca fixácie <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 

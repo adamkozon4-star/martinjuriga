@@ -97,6 +97,20 @@ const stepItems = $$('.step');
 const road = $('.road');
 const roadTiles = $$('.road__tile');
 const wideSteps = matchMedia('(min-width: 901px)');
+// sprievodca na 3D ceste: dĺžky na ceste od x = 40 po x = 950 (súradnice dosky 1000 × 360)
+const roadGuide = (() => {
+  const path = road && road.classList.contains('road--v2') && road.querySelector('.road__progress:not(.road__progress--glow)');
+  if (!path || !path.getTotalLength) return null;
+  const total = path.getTotalLength();
+  let from = 0, to = total;
+  for (let i = 0; i <= 400; i++) {
+    const l = (total * i) / 400, x = path.getPointAtLength(l).x;
+    if (x < 40) from = l;
+    if (x <= 950) to = l;
+  }
+  const xs = roadTiles.map((t) => parseFloat(t.style.left) * 10);
+  return { path, total, from, to, xs };
+})();
 const updateSteps = () => {
   if (!steps) return;
   const r = steps.getBoundingClientRect();
@@ -109,8 +123,16 @@ const updateSteps = () => {
   if (road && road.offsetParent) {
     const rr = road.getBoundingClientRect();
     const pr = Math.min(1, Math.max(0, (vh * 0.8 - rr.top) / (vh * 0.5)));
-    road.style.setProperty('--p', pr.toFixed(3));
-    const on = Math.ceil(pr * roadTiles.length + 0.15);
+    let on = Math.ceil(pr * roadTiles.length + 0.15);
+    if (roadGuide) {
+      // Martin putuje po ceste: od začiatku dosky po koniec, za ním sa cesta rozsvieti
+      const len = roadGuide.from + pr * (roadGuide.to - roadGuide.from);
+      const pt = roadGuide.path.getPointAtLength(len);
+      road.style.setProperty('--gx', `${(pt.x / 10).toFixed(2)}%`);
+      road.style.setProperty('--gy', `${(pt.y / 3.6).toFixed(2)}%`);
+      road.style.setProperty('--p', (len / roadGuide.total).toFixed(4));
+      on = roadGuide.xs.filter((x) => pt.x >= x - 28).length;
+    } else road.style.setProperty('--p', pr.toFixed(3));
     roadTiles.forEach((t, i) => t.classList.toggle('is-active', i < on && pr > 0));
     // karty krokov pod cestou svietia spolu so svojou dlaždicou
     // na desktope sú pod doskou karty napojené na dlaždice, na mobile sa kroky rozsvecujú postupne samy
@@ -316,6 +338,100 @@ if (mcalc) {
     track('Kalkulacka', { rezim: mode });
   });
   run();
+}
+
+/* ---------- strážca fixácie (/strazca-fixacie/) ----------
+   Klient zadá koniec fixácie a údaje o úvere, uvidí zmenu splátky a nechá kontakt.
+   Dopyt ide cez /api/contact ako téma Hypotéka, v správe je dátum, kedy sa ozvať. */
+const fixguard = $('#fixguard');
+if (fixguard) {
+  const MONTHS = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+  const IN = ['januári', 'februári', 'marci', 'apríli', 'máji', 'júni', 'júli', 'auguste', 'septembri', 'októbri', 'novembri', 'decembri'];
+  const AHEAD = 3; // koľko mesiacov vopred sa Martin ozve
+  const v = (id) => +$('#fx-' + id).value;
+  const pct = (n) => `${String(Math.round(n * 10) / 10).replace('.', ',')} %`;
+  const pmt = (P, rate, years) => { const r = rate / 100 / 12, n = years * 12; return r ? (P * r) / (1 - (1 + r) ** -n) : P / n; };
+  const fmt = { balance: eur, rate: pct, new: pct, left: yearsLabel };
+  const row = (label, value, cls = 'muted') => `<span><i class="dot dot--${cls}"></i>${label} <b>${value}</b></span>`;
+  const monthName = (m, y) => `${MONTHS[m - 1]} ${y}`;
+  let summary = '';
+
+  const run = () => {
+    $$('input[type="range"]', fixguard).forEach((el) => {
+      el.style.setProperty('--fill', `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
+      const key = el.id.slice(3);
+      const out = $('#fx-o-' + key);
+      if (out) out.textContent = (fmt[key] || String)(+el.value);
+    });
+    const m = v('month'), y = v('year');
+    const B = v('balance'), oldR = v('rate'), newR = v('new'), left = v('left');
+    const now = new Date();
+    const monthsLeft = (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1));
+    const callAt = new Date(y, m - 1 - AHEAD, 1);
+    const callLabel = monthName(callAt.getMonth() + 1, callAt.getFullYear());
+    const callIn = `v ${IN[callAt.getMonth()]} ${callAt.getFullYear()}`;
+    const a = pmt(B, oldR, left), b = pmt(B, newR, left);
+    const diff = b - a;
+
+    $('#fx-label').textContent = diff >= 0 ? 'Splátka môže stúpnuť o' : 'Splátka môže klesnúť o';
+    $('#fx-total').textContent = `${eur(Math.abs(diff))} mesačne`;
+    $('#fx-legend').innerHTML = row(`Teraz pri ${pct(oldR)}`, eur(a))
+      + row(`Po fixácii pri ${pct(newR)}`, eur(b), 'blue')
+      + row('Do konca fixácie', monthsLeft > 0 ? `${monthsLeft} mes.` : 'už skončila');
+
+    const when = $('#fx-when');
+    if (monthsLeft <= AHEAD) {
+      when.textContent = monthsLeft > 0
+        ? `Fixácia vám končí o ${monthsLeft} mes., ozvem sa hneď po odoslaní.`
+        : 'Fixácia vám už skončila alebo končí teraz, ozvem sa hneď po odoslaní.';
+    } else {
+      when.textContent = `Fixácia vám končí v ${IN[m - 1]} ${y}. Ozvem sa ${callIn}, keď je ešte dosť času porovnať ponuky.`;
+    }
+    summary = `Strážca fixácie – koniec fixácie: ${monthName(m, y)}`
+      + `${monthsLeft <= AHEAD ? ' (ozvať sa HNEĎ)' : `, ozvať sa: ${callLabel}`}.`
+      + ` Zostatok ${eur(B)}, súčasný úrok ${pct(oldR)}, zostáva ${yearsLabel(left)}, splátka teraz cca ${eur(a)}, pri ${pct(newR)} cca ${eur(b)}.`;
+  };
+  $$('input, select', fixguard).forEach((el) => el.addEventListener('input', run));
+  run();
+
+  const fxForm = $('#strazit');
+  const fxStatus = $('.form__status', fxForm);
+  fxForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    fxStatus.className = 'form__status';
+    let ok = true;
+    $$('[required]', fxForm).forEach((el) => {
+      const valid = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+      el.classList.toggle('is-invalid', !valid);
+      if (!valid) ok = false;
+    });
+    if (!ok) {
+      fxStatus.textContent = 'Vyplňte prosím meno, telefón a súhlas.';
+      fxStatus.classList.add('err');
+      return;
+    }
+    const btn = $('button[type="submit"]', fxForm);
+    btn.disabled = true;
+    fxStatus.textContent = 'Odosielam…';
+    try {
+      const data = Object.fromEntries(new FormData(fxForm));
+      if (data.botcheck) throw new Error('spam');
+      Object.assign(data, { tema: 'Hypotéka', sprava: summary, stranka: location.pathname });
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!(res.ok && (await res.json()).ok === true)) throw new Error('send failed');
+      track('Strazca fixacie', { mesiace: String(Math.max(0, (v('year') - new Date().getFullYear()) * 12 + v('month') - new Date().getMonth() - 1)) });
+      fxForm.innerHTML = `<div class="fx-form__done"><h2>Hotovo, ustriehnem to.</h2><p>${$('#fx-when').textContent.replace(/^Fixácia vám končí v [^.]+\. /, '')} Ak sa niečo zmení, kedykoľvek mi zavolajte na <a href="tel:+421915448705">${PHONE}</a>.</p></div>`;
+    } catch {
+      fxStatus.textContent = `Niečo sa nepodarilo. Zavolajte mi prosím na ${PHONE}.`;
+      fxStatus.classList.add('err');
+      btn.disabled = false;
+    }
+  });
+  $$('input', fxForm).forEach((el) => el.addEventListener('input', () => el.classList.remove('is-invalid')));
 }
 
 /* ---------- referencie ---------- */

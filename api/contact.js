@@ -35,6 +35,7 @@ const PAGES = {
   '/trstena/': 'Trstená',
   '/hypotekarna-kalkulacka/': 'Hypotekárna kalkulačka',
   '/referencie/': 'Referencie',
+  '/strazca-fixacie/': 'Strážca fixácie',
   '/blog/': 'Články',
   '/blog/koniec-fixacie-hypoteky/': 'Článok: Koniec fixácie hypotéky',
   '/blog/hypoteka-orava/': 'Článok: Hypotéka na Orave',
