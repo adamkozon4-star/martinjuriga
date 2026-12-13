@@ -2649,3 +2649,15 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 }
 .post-card__visual--scene > .scene { left: 0; right: 0; top: 0; bottom: 0; opacity: 1; font-size: 16px; font-weight: 400; letter-spacing: normal; text-transform: none; color: #fff; }
 .post-card--featured .post-card__tag { justify-self: start; }
+
+/* Kontakt: recenzia namiesto zoznamu miest */
+.contact-review { margin: 2rem 0 0; padding: 1.3rem 1.4rem 1.2rem; border-radius: 22px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); max-width: 460px; }
+.contact-review__top { display: flex; align-items: center; justify-content: space-between; }
+.contact-review__stars { color: #f5b544; letter-spacing: .12em; font-size: 1rem; }
+.contact-review__g { width: 20px; height: 20px; }
+.contact-review blockquote { margin: .8rem 0 0; color: rgba(255, 255, 255, .86); font-size: .97rem; line-height: 1.6; }
+.contact-review figcaption { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: .7rem; margin-top: 1rem; }
+.contact-review figcaption img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.contact-review figcaption strong { display: block; color: var(--page-text); font-size: .95rem; }
+.contact-review figcaption small { display: block; color: var(--page-muted); font-size: .8rem; }
+.contact-review figcaption .link { grid-column: 1 / -1; justify-self: end; font-size: .88rem; font-weight: 700; }
