@@ -35,6 +35,8 @@ const PAGES = {
   '/trstena/': 'Trstená',
   '/hypotekarna-kalkulacka/': 'Hypotekárna kalkulačka',
   '/referencie/': 'Referencie',
+  '/o-mne/': 'O mne',
+  '/otazky/': 'Časté otázky',
   '/strazca-fixacie/': 'Strážca fixácie',
   '/blog/': 'Články',
   '/blog/koniec-fixacie-hypoteky/': 'Článok: Koniec fixácie hypotéky',
