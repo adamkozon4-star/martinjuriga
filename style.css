@@ -2661,3 +2661,12 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .contact-review figcaption strong { display: block; color: var(--page-text); font-size: .95rem; }
 .contact-review figcaption small { display: block; color: var(--page-muted); font-size: .8rem; }
 .contact-review figcaption .link { grid-column: 1 / -1; justify-self: end; font-size: .88rem; font-weight: 700; }
+
+/* Hero podstránok: bez ikon a odznaku, väčší Martin */
+.svc-stage { justify-content: center; }
+.svc-stage__person { width: min(560px, 100%); margin-right: 0; }
+.svc-stage__glow { right: 8%; width: 84%; }
+@media (max-width: 900px) {
+  .svc-stage { padding-top: 1rem; }
+  .svc-stage__person { width: min(460px, 94%); margin-right: 0; }
+}
