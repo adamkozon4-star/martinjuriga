@@ -2694,3 +2694,16 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .svc-card .svc-card__media--scene .sc-sticky { font-size: 3.6cqh; }
 .svc-card .svc-card__media--scene .sc-stamp { font-size: 3cqh; }
 .svc-card__media--scene + h3 { margin-top: .2rem; }
+
+/* Prečo cez mňa: fotka kancelárie + zakladač MeruCompany */
+.about__media--duo { padding: 0 0 5rem 2rem; }
+.about__media--duo .about__block { height: 70%; }
+.about__media .about__inset { position: absolute; z-index: 2; right: -1.6rem; bottom: 0; width: 36%; height: auto; aspect-ratio: 382 / 510; object-fit: cover;
+  border-radius: 20px; border: 6px solid #1b1815; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8); rotate: 3deg; transition: rotate .6s var(--ease), translate .6s var(--ease); }
+.about__media--duo:hover .about__inset { rotate: 0deg; translate: 0 -6px; }
+@media (max-width: 900px) {
+  .about__media--duo { padding: 0 0 4rem 1.4rem; }
+  .about__media .about__inset { right: -.2rem; width: 38%; border-width: 4px; border-radius: 16px; }
+}
+.svc-why .about__media .about__inset { aspect-ratio: 382 / 510; object-position: 50% 50%; width: 40%; }
+@media (max-width: 900px) { .svc-why .about__media .about__inset { width: 38%; } }
