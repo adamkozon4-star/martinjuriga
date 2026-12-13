@@ -2720,3 +2720,5 @@ h1:has(> .h1-kicker) { margin-top: 0; }
   .about__media--duo .about__stat { left: -.4rem; }
   .about__media.about__media--duo .about__inset { left: -.2rem; }
 }
+/* zakladač bez tmavého rámu */
+.about__media .about__inset, .about__media.about__media--duo .about__inset { border: 0; }
