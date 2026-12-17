@@ -2722,3 +2722,7 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 }
 /* zakladač bez tmavého rámu */
 .about__media .about__inset, .about__media.about__media--duo .about__inset { border: 0; }
+
+/* Úvod, O mne: „0 €“ dole vľavo na podlahe, aby nezakrývalo Martina */
+.about__media--home .about__stat { top: auto; right: auto; left: -1rem; bottom: 4.5rem; }
+@media (max-width: 900px) { .about__media--home .about__stat { left: -.4rem; bottom: 3.4rem; } }
