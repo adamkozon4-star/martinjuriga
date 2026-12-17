@@ -76,8 +76,6 @@ const BODY = `    <!-- ============ ÚVOD ============ -->
         <div class="me-hero__media reveal">
           <i class="me-hero__frame" aria-hidden="true"></i>
           <img class="me-hero__photo" src="/img/martin-ruky-1600.webp" srcset="/img/martin-ruky-800.webp 571w, /img/martin-ruky-1600.webp 1142w" sizes="(max-width: 900px) 86vw, 460px" width="1142" height="1600" alt="Martin Juriga, finančný sprostredkovateľ z Oravy" fetchpriority="high" />
-          <div class="me-badge me-badge--free"><strong>0 €</strong><span>platíte za<br />moje služby</span></div>
-          <div class="me-badge me-badge--nbs"><span class="pill__dot"></span><span>Register NBS<br /><strong>č. 277707</strong></span></div>
         </div>
       </div>
     </section>
@@ -131,7 +129,7 @@ ${VALUES.map((v, i) => `          <article class="me-value reveal">
     <section class="section me-pro" id="odbornost">
       <div class="container me-split me-split--rev">
         <figure class="me-split__media me-split__media--wide reveal">
-          <img src="/img/martin-prezentacia-1600.webp" srcset="/img/martin-prezentacia-800.webp 800w, /img/martin-prezentacia-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 600px" width="1600" height="924" loading="lazy" alt="Martin Juriga prezentuje pred tabuľou MeruCompany" />
+          <img src="/img/martin-recepcia-768.jpg" sizes="(max-width: 900px) 92vw, 600px" width="768" height="1024" loading="lazy" alt="Martin Juriga pri recepcii MeruCompany v kancelárii v Trstenej" style="object-position:50% 12%" />
         </figure>
         <div class="me-split__copy">
           <span class="eyebrow reveal">Odbornosť</span>

@@ -2695,34 +2695,33 @@ h1:has(> .h1-kicker) { margin-top: 0; }
 .svc-card .svc-card__media--scene .sc-stamp { font-size: 3cqh; }
 .svc-card__media--scene + h3 { margin-top: .2rem; }
 
-/* Prečo cez mňa: fotka kancelárie + zakladač MeruCompany */
-.about__media--duo { padding: 0 0 5rem 2rem; }
-.about__media--duo .about__block { height: 70%; }
-.about__media .about__inset { position: absolute; z-index: 2; right: -1.6rem; bottom: 0; width: 36%; height: auto; aspect-ratio: 382 / 510; object-fit: cover;
-  border-radius: 20px; border: 6px solid #1b1815; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8); rotate: 3deg; transition: rotate .6s var(--ease), translate .6s var(--ease); }
-.about__media--duo:hover .about__inset { rotate: 0deg; translate: 0 -6px; }
-@media (max-width: 900px) {
-  .about__media--duo { padding: 0 0 4rem 1.4rem; }
-  .about__media .about__inset { right: -.2rem; width: 38%; border-width: 4px; border-radius: 16px; }
-}
-.svc-why .about__media .about__inset { aspect-ratio: 382 / 510; object-position: 50% 50%; width: 40%; }
-@media (max-width: 900px) { .svc-why .about__media .about__inset { width: 38%; } }
-/* Prečo cez mňa: Martin namiesto kancelárie (zakladač ostáva ako druhá fotka) */
-.svc-why .about__media .about__martin { object-position: 84% 40%; }
-/* Martin je na fotke vpravo: zakladač a „0 €“ idú doľava, oranžový blok doprava */
-.svc-why .about__media .about__martin { object-position: 100% 35%; }
-.about__media--duo { padding: 0 2rem 5rem 0; }
-.about__media--duo .about__block { left: auto; right: 0; }
-.about__media--duo .about__stat { right: auto; left: -1rem; }
-.about__media.about__media--duo .about__inset { right: auto; left: -1.6rem; rotate: -3deg; }
-@media (max-width: 900px) {
-  .about__media--duo { padding: 0 1.4rem 4rem 0; }
-  .about__media--duo .about__stat { left: -.4rem; }
-  .about__media.about__media--duo .about__inset { left: -.2rem; }
-}
-/* zakladač bez tmavého rámu */
-.about__media .about__inset, .about__media.about__media--duo .about__inset { border: 0; }
+/* Prečo cez mňa (podstránky): jedna fotka Martina pri recepcii */
+.svc-why .about__media .about__martin--recepcia { object-position: 50% 14%; }
 
 /* Úvod, O mne: „0 €“ dole vľavo na podlahe, aby nezakrývalo Martina */
 .about__media--home .about__stat { top: auto; right: auto; left: -1rem; bottom: 4.5rem; }
 @media (max-width: 900px) { .about__media--home .about__stat { left: -.4rem; bottom: 3.4rem; } }
+
+/* Podstránky: kroky so scénami (pečiatka menšia) */
+.road + .steps .step .step__media .sc-stamp { font-size: 3.2cqh; padding: .6cqh 1.4cqh; }
+
+/* Sekcie bez pozadia panelu (len obsah na pozadí stránky) */
+.section--soft.section--panel { background: none; box-shadow: none; }
+
+/* Podstránky: hero s rovnakou fotkou ako úvod */
+@media (min-width: 901px) { .svc-hero__visual .hero-shapes { flex: none; width: min(556px, 116%); } }
+
+/* Štítok nad nadpisom: bodka vo farbe webu namiesto zelenej */
+.pill__dot { background: var(--accent, #e09a5b); animation: pulseAccent 2s infinite; }
+@keyframes pulseAccent { 0% { box-shadow: 0 0 0 0 rgba(224, 154, 91, .55); } 70% { box-shadow: 0 0 0 8px rgba(224, 154, 91, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 154, 91, 0); } }
+
+/* Menu Služby: výraznejšie podstránky pod Hypotékami (Refinancovanie, Skrátenie, nástroje) */
+@media (min-width: 901px) {
+  .nav .nav__menu .nav__sub { position: relative; padding: .75rem .85rem 2.2rem; background: rgba(255, 255, 255, .07); border-color: rgba(224, 154, 91, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); transition: border-color .25s, background .25s, transform .25s; }
+  .nav__sub strong { font-size: .92rem; color: #fff; }
+  .nav__sub small { color: rgba(243, 239, 233, .72); }
+  .nav .nav__menu .nav__sub::after { content: "→"; display: grid; place-items: center; position: absolute; top: auto; left: auto; right: .6rem; bottom: .55rem; width: 24px; height: 24px; border-radius: 50%; transform: none; background: var(--blue); color: #1c1a18; font-size: .82rem; font-weight: 800; line-height: 1; transition: translate .25s; }
+  .nav .nav__menu .nav__sub:hover { transform: translateY(-2px); border-color: var(--blue); background: rgba(224, 154, 91, .16); }
+  .nav .nav__menu .nav__sub:hover::after { translate: 4px 0; }
+  .nav .nav__menu .nav__sub[aria-current="page"] { border-color: var(--blue); background: rgba(224, 154, 91, .2); }
+}

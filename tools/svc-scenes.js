@@ -113,6 +113,9 @@ const S = {
 const scene = (items) =>
   `<div class="svc-card__media svc-card__media--scene" aria-hidden="true"><span class="scene"><i class="scene__light"></i><span class="scene__stage">${items.join('')}</span><i class="scene__blinds"></i></span></div>`;
 
+module.exports = { paper, rows, lines, cal, plan, sign, stamp, chips, phone, tabletBars, tabletChips, coin, coins, calc, pen, sticky, keys, cup, lens, shield, L, LB, R, T };
+
+if (require.main === module) {
 let total = 0;
 for (const [page, cards] of Object.entries(S)) {
   for (const file of [path.join(ROOT, page, 'index.html'), path.join(ROOT, 'tools', 'pages', `${page}.html`)]) {
@@ -130,3 +133,4 @@ for (const [page, cards] of Object.entries(S)) {
   }
 }
 console.log('scén:', total);
+}

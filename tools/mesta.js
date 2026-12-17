@@ -115,7 +115,7 @@ const shell = rd('hypoteky-a-uvery/index.html');
 const cut = (s, a, b) => { const i = s.indexOf(a); const j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error('chýba: ' + a); return s.slice(i, j + b.length); };
 const headTail = shell.slice(shell.indexOf('\n  <link rel="preconnect"'), shell.indexOf('\n  <script type="application/ld+json">'));
 const top = cut(shell, '<body', '\n  <main>').replace(/ aria-current="page"/g, '');
-const stage = cut(shell, '        <div class="svc-stage reveal">', '<div class="h-card h-card--free"><span class="pill__dot"></span>Prvé stretnutie zdarma</div>\n        </div>');
+const stage = cut(shell, '        <div class="hero__visual svc-hero__visual reveal">', '          </div>\n        </div>');
 const defsStart = shell.lastIndexOf('<svg width="0" height="0"', shell.indexOf('id="gGlass"'));
 const defs = shell.slice(defsStart, shell.indexOf('</svg>', defsStart) + 6);
 const contactAndFoot = shell.slice(shell.indexOf('    <!-- ============ KONTAKT'));
@@ -229,6 +229,7 @@ ${t.local.map((p) => `            <p class="reveal">${p}</p>`).join('\n')}
           <h2>Otázky klientov ${t.gen}</h2>
           <span class="script-accent">rád odpoviem</span>
           <p class="text-muted">Nenašli ste odpoveď? <a href="#kontakt" class="link">Napíšte mi.</a></p>
+          <img class="faq__photo" src="/img/martin-ruky-800.webp" srcset="/img/martin-ruky-800.webp 800w, /img/martin-ruky-1600.webp 1600w" sizes="320px" width="1142" height="1600" loading="lazy" alt="Usmiaty Martin Juriga" />
         </div>
 
         <div class="faq__list">

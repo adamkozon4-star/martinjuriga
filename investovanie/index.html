@@ -110,9 +110,10 @@
           </ul>
         </div>
 
-        <div class="svc-stage reveal">
-          <div class="svc-stage__glow" aria-hidden="true"></div>
-          <img class="svc-stage__person" src="/img/martin-sluzby-1000.webp" srcset="/img/martin-sluzby-640.webp 640w, /img/martin-sluzby-1000.webp 1000w" sizes="(max-width: 900px) 94vw, 560px" width="1000" height="1195" alt="Martin Juriga, investovanie na Orave" fetchpriority="high" />
+        <div class="hero__visual svc-hero__visual reveal">
+          <div class="hero-shapes">
+            <img class="hero__person hero__person--photo" src="/img/martin-okno-768.jpg" sizes="(max-width: 900px) 60vw, 360px" width="768" height="1024" alt="Martin Juriga pri okne vo svojej kancelárii v Trstenej" fetchpriority="high" />
+          </div>
         </div>
       </div>
     </section>
@@ -173,14 +174,9 @@
     <section class="section section--soft section--panel svc-why">
       <div class="container">
         <div class="about">
-          <div class="about__media about__media--duo reveal">
+          <div class="about__media reveal">
             <div class="about__block" aria-hidden="true"></div>
-            <img class="about__martin" src="/img/martin-prezentacia-1600.webp" srcset="/img/martin-prezentacia-800.webp 800w, /img/martin-prezentacia-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 560px" width="1600" height="924" loading="lazy" alt="Martin Juriga počas prezentácie v MeruCompany" />
-            <img class="about__inset" src="/img/meru-zakladac.webp" width="382" height="510" loading="lazy" alt="Zakladač MeruCompany na stole v kancelárii v Trstenej" />
-            <div class="about__stat">
-              <strong>0 €</strong>
-              <span>platíte za moje služby</span>
-            </div>
+            <img class="about__martin about__martin--recepcia" src="/img/martin-recepcia-768.jpg" sizes="(max-width: 900px) 90vw, 560px" width="768" height="1024" loading="lazy" alt="Martin Juriga pri recepcii MeruCompany v kancelárii v Trstenej" />
           </div>
 
           <div class="about__copy">
@@ -207,47 +203,49 @@
           <span class="eyebrow">Ako to prebieha</span>
           <h2>Od prvej otázky<br />po vlastný plán.</h2>
           <span class="script-accent">krok za krokom</span>
+          <div class="head-face" aria-hidden="true">
+            <div class="face"><img src="/img/martin-tvar.webp" alt="" width="400" height="400" loading="lazy" /></div>
+            <span class="face__label">prevediem vás</span>
+          </div>
         </div>
-        <!-- 3D cesta krokov (generuje tools/make_road.py) -->
-        <div class="road" aria-hidden="true">
+
+<!-- @partial:cesta -->
+        <!-- 3D cesta krokov: tmavá doska, žiariaca cesta, Martin ako sprievodca (poloha cez main.js) -->
+        <div class="road road--v2" aria-hidden="true">
+          <svg class="road__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="rOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8cfa6"/><stop offset=".35" stop-color="#f0b47c"/><stop offset=".7" stop-color="#e09a5b"/><stop offset="1" stop-color="#b8743a"/></linearGradient><linearGradient id="rCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf3"/><stop offset=".55" stop-color="#f1e9df"/><stop offset="1" stop-color="#d3c6b6"/></linearGradient><linearGradient id="rPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#ece2d5"/></linearGradient><radialGradient id="rCoffee" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#8a552c"/><stop offset="1" stop-color="#2e190b"/></radialGradient><linearGradient id="rMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b625a"/><stop offset=".5" stop-color="#1d1a18"/><stop offset="1" stop-color="#5a524b"/></linearGradient><radialGradient id="rGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></radialGradient><linearGradient id="rPen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a524b"/><stop offset=".55" stop-color="#161412"/><stop offset="1" stop-color="#2b2724"/></linearGradient><linearGradient id="rGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2b8"/><stop offset=".5" stop-color="#e09a5b"/><stop offset="1" stop-color="#9b5a24"/></linearGradient><linearGradient id="rBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset=".55" stop-color="#27231f"/><stop offset="1" stop-color="#1b1816"/></linearGradient><linearGradient id="rTrail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8743a"/><stop offset=".6" stop-color="#e09a5b"/><stop offset="1" stop-color="#f8cfa6"/></linearGradient><pattern id="rGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="1"/></pattern><filter id="rBlur" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>
           <div class="road__scene">
             <div class="road__plane">
-              <svg class="road__ground" viewBox="0 0 1000 360" preserveAspectRatio="none">
-                <defs><pattern id="roadGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#efe9e4" stroke-width="1"/></pattern></defs>
-                <rect width="1000" height="360" rx="40" fill="#fefdfc"/>
-                <rect width="1000" height="360" rx="40" fill="url(#roadGrid)" opacity=".8"/>
-                <path d="M40 286c50-16 120-4 128 22s-40 40-90 36-64-44-38-58z" fill="#e5f3e8"/>
-                <path d="M760 250c50-12 130 6 134 40s-60 50-110 44-70-70-24-84z" fill="#e5f3e8"/>
-                <path d="M440 40c50-12 120 0 124 24s-60 34-100 30-60-42-24-54z" fill="#e5f3e8"/>
-                <path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#ffffff" stroke-width="46" stroke-linecap="round"/>
-                <path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#f1ece7" stroke-width="34" stroke-linecap="round"/>
-                <path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 14" stroke-linecap="round"/>
-                <path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" class="road__progress" pathLength="1" fill="none" stroke-width="34" stroke-linecap="round"/>
-              </svg>
-              <div class="road__tile" style="left:12.50%;top:58.33%"><span class="road__obj"><span class="road__obj-in"><b>01</b><svg class="glass" viewBox="0 0 120 110" aria-hidden="true"><path d="M18 30a14 14 0 0 1 14-14h46a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H48L30 82V68a14 14 0 0 1-12-14z" class="g-body"/><circle cx="40" cy="42" r="5" class="g-core-fill"/><circle cx="55" cy="42" r="5" class="g-core-fill"/><circle cx="70" cy="42" r="5" class="g-core-fill"/><path d="M28 26v22" class="g-shine"/></svg></span></span></div>
-              <div class="road__tile" style="left:37.50%;top:38.89%"><span class="road__obj"><span class="road__obj-in"><b>02</b><svg class="glass" viewBox="0 0 120 110" aria-hidden="true"><rect x="16" y="58" width="18" height="40" rx="5" class="g-body"/><rect x="40" y="40" width="18" height="58" rx="5" class="g-body"/><rect x="64" y="26" width="18" height="72" rx="5" class="g-core-fill"/><path d="M76 44a18 18 0 1 0 36 0a18 18 0 1 0-36 0" class="g-tube-edge" stroke-width="12"/><path d="M76 44a18 18 0 1 0 36 0a18 18 0 1 0-36 0" class="g-tube" stroke-width="8"/><path d="M76 44a18 18 0 1 0 36 0a18 18 0 1 0-36 0" class="g-core" stroke-width="2.5"/><path d="M106 58l12 14" class="g-tube-edge" stroke-width="12"/><path d="M106 58l12 14" class="g-tube" stroke-width="8"/><path d="M106 58l12 14" class="g-core" stroke-width="2.5"/></svg></span></span></div>
-              <div class="road__tile" style="left:62.50%;top:61.11%"><span class="road__obj"><span class="road__obj-in"><b>03</b><svg class="glass" viewBox="0 0 120 110" aria-hidden="true"><path d="M24 12h48l20 20v66H24z" class="g-body"/><path d="M72 12v20h20" class="g-inner"/><path d="M36 46h40M36 60h40M36 74h24" class="g-core" stroke-width="5"/><circle cx="86" cy="88" r="16" class="g-core-fill"/><path d="M79 88l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 20v70" class="g-shine"/></svg></span></span></div>
-              <div class="road__tile" style="left:87.50%;top:38.89%"><span class="road__obj"><span class="road__obj-in"><b>04</b><svg class="glass" viewBox="0 0 120 110" aria-hidden="true"><path d="M20 44a20 20 0 1 0 40 0a20 20 0 1 0-40 0" class="g-tube-edge" stroke-width="16"/><path d="M20 44a20 20 0 1 0 40 0a20 20 0 1 0-40 0" class="g-tube" stroke-width="12"/><path d="M20 44a20 20 0 1 0 40 0a20 20 0 1 0-40 0" class="g-core" stroke-width="2.5"/><path d="M60 44h46M92 44v16M104 44v12" class="g-tube-edge" stroke-width="14"/><path d="M60 44h46M92 44v16M104 44v12" class="g-tube" stroke-width="10"/><path d="M60 44h46M92 44v16M104 44v12" class="g-core" stroke-width="2.5"/></svg></span></span></div>
+              <svg class="road__ground" viewBox="0 0 1000 360" preserveAspectRatio="none"><rect width="1000" height="360" rx="40" fill="url(#rBoard)"/><rect width="1000" height="360" rx="40" fill="url(#rGrid)"/><g fill="none" stroke="#e09a5b" stroke-opacity=".09" stroke-width="1.4"><path d="M60 330c60-40 150-60 230-30s120 40 170 30"/><path d="M90 345c50-30 130-45 200-20s110 30 150 24"/><path d="M560 40c60 30 150 40 230 10s120-30 170-10"/><path d="M590 22c50 22 130 30 200 6s100-24 150-8"/><path d="M380 300c40-20 110-30 170 0"/></g><path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#120f0d" stroke-width="50" stroke-linecap="round"/><path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#2e2925" stroke-width="36" stroke-linecap="round"/><path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" fill="none" stroke="#f3efe9" stroke-opacity=".28" stroke-width="2.5" stroke-dasharray="12 14" stroke-linecap="round"/><path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" class="road__progress road__progress--glow" pathLength="1" fill="none" stroke-width="44" stroke-linecap="round" filter="url(#rBlur)"/><path d="M-20 250C40 240 70 214 125 210S300 140 375 140 540 222 625 220 800 140 875 140 1000 110 1030 100" class="road__progress" pathLength="1" fill="none" stroke="url(#rTrail)" stroke-width="30" stroke-linecap="round"/><rect x="1" y="1" width="998" height="358" rx="39" fill="none" stroke="#f0b47c" stroke-opacity=".22" stroke-width="2"/></svg>
+              <div class="road__tile" style="left:12.50%;top:58.33%"><i class="road__ping"></i><span class="road__obj"><span class="road__obj-in"><svg class="road__ill" viewBox="0 0 120 120"><g class="road__steam" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M42 50c-5-6 5-9 0-16"/><path d="M55 47c-5-6 5-9 0-16"/></g><ellipse cx="52" cy="106" rx="40" ry="8" fill="url(#rCream)"/><ellipse cx="52" cy="105" rx="26" ry="4.5" fill="#000" fill-opacity=".1"/><path d="M82 68c12-2 16 6 14 12s-8 9-15 8" fill="none" stroke="#e2d7c9" stroke-width="6" stroke-linecap="round"/><path d="M22 60h60v18c0 16-13 27-30 27S22 94 22 78z" fill="url(#rCream)"/><path d="M22 68h60v7H22z" fill="url(#rOrange)"/><path d="M28 64v12c0 10 6 18 14 22" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/><ellipse cx="52" cy="60" rx="30" ry="6" fill="#fffaf3"/><ellipse cx="52" cy="61" rx="25" ry="4" fill="url(#rCoffee)"/><path d="M76 10h32a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H90l-12 10V44h-2a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10z" fill="url(#rOrange)"/><path d="M76 13h30" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/><g fill="#fff"><circle cx="82" cy="27" r="3.4"/><circle cx="92" cy="27" r="3.4"/><circle cx="102" cy="27" r="3.4"/></g></svg><b>01</b></span></span></div>
+              <div class="road__tile" style="left:37.50%;top:38.89%"><i class="road__ping"></i><span class="road__obj"><span class="road__obj-in"><svg class="road__ill" viewBox="0 0 120 120"><path d="M14 74h18v32H14z" fill="url(#rCream)"/><path d="M32 74l6-4v32l-6 4z" fill="#b9ab9a"/><path d="M14 74l6-4h18l-6 4z" fill="#fffaf3"/><path d="M40 58h18v48H40z" fill="url(#rCream)"/><path d="M58 58l6-4v48l-6 4z" fill="#b9ab9a"/><path d="M40 58l6-4h18l-6 4z" fill="#fffaf3"/><path d="M66 38h18v68H66z" fill="url(#rOrange)"/><path d="M84 38l6-4v68l-6 4z" fill="#a9652c"/><path d="M66 38l6-4h18l-6 4z" fill="#f8cfa6"/><path d="M95 60l16 19" stroke="#2a1d14" stroke-width="11" stroke-linecap="round"/><path d="M95 60l16 19" stroke="url(#rGold)" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="44" r="21" fill="url(#rGlass)"/><circle cx="80" cy="44" r="21" fill="none" stroke="url(#rMetal)" stroke-width="7"/><path d="M68 36a14 14 0 0 1 10-8" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/></svg><b>02</b></span></span></div>
+              <div class="road__tile" style="left:62.50%;top:61.11%"><i class="road__ping"></i><span class="road__obj"><span class="road__obj-in"><svg class="road__ill" viewBox="0 0 120 120"><rect x="30" y="16" width="62" height="86" rx="6" fill="#cfc2b2" transform="rotate(-9 60 60)"/><path d="M26 14h48l18 18v74a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="url(#rPaper)"/><path d="M74 14v14a4 4 0 0 0 4 4h14z" fill="#e2d6c7"/><rect x="31" y="25" width="30" height="5.5" rx="2.7" fill="#3a2f27" fill-opacity=".85"/><g fill="#3a2f27" fill-opacity=".22"><rect x="31" y="40" width="50" height="3.6" rx="1.8"/><rect x="31" y="50" width="40" height="3.6" rx="1.8"/><rect x="31" y="60" width="46" height="3.6" rx="1.8"/></g><circle cx="45" cy="88" r="11" fill="none" stroke="#e4d9cb" stroke-width="7"/><circle cx="45" cy="88" r="11" fill="none" stroke="url(#rOrange)" stroke-width="7" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 45 88)"/><circle cx="90" cy="92" r="16" fill="url(#rOrange)" stroke="#fff3e0" stroke-width="2.5"/><path d="M82 92l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>03</b></span></span></div>
+              <div class="road__tile" style="left:87.50%;top:38.89%"><i class="road__ping"></i><span class="road__obj"><span class="road__obj-in"><svg class="road__ill" viewBox="0 0 120 120"><g transform="rotate(5 56 64)"><path d="M22 18h62a4 4 0 0 1 4 4v84a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="url(#rPaper)"/><rect x="34" y="26" width="38" height="5" rx="2.5" fill="#3a2f27" fill-opacity=".85"/><g fill="#3a2f27" fill-opacity=".22"><rect x="26" y="40" width="54" height="3.4" rx="1.7"/><rect x="26" y="49" width="48" height="3.4" rx="1.7"/><rect x="26" y="58" width="52" height="3.4" rx="1.7"/><rect x="26" y="67" width="34" height="3.4" rx="1.7"/></g><path d="M27 91c6-2 9-14 13-14 3 0-2 16 2 16 3 0 5-9 8-9 3 0 1 7 4 7 4 0 6-6 9-6 3 0 2 5 6 5 5 0 9-2 13-3" fill="none" stroke="#2b3550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 99h50" stroke="#3a2f27" stroke-opacity=".3" stroke-width="1.6"/></g><g transform="translate(88 54) rotate(127)"><rect x="-36" y="-5.5" width="58" height="11" rx="5.5" fill="url(#rPen)"/><rect x="10" y="-5.5" width="5" height="11" fill="url(#rGold)"/><path d="M22 -5.5L38 0L22 5.5z" fill="url(#rGold)"/><path d="M-30 -3.5h34" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="96" cy="24" r="16" fill="url(#rOrange)" stroke="#fff3e0" stroke-width="2.5"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M88.5 24a7.5 7.5 0 0 1 12.8-5.3"/><path d="M103.5 24a7.5 7.5 0 0 1-12.8 5.3"/><path d="M101.6 14.6v4.4h-4.4"/><path d="M90.4 33.4V29h4.4"/></g></svg><b>04</b></span></span></div>
+              <i class="road__halo"></i>
             </div>
           </div>
         </div>
+<!-- /@partial:cesta -->
         <ol class="steps">
           <li class="step reveal">
+            <div class="step__media" aria-hidden="true"><div class="scene scene--step01"><i class="scene__light"></i><div class="scene__stage"><div class="sc-cup" style="left:6%;top:10%;width:50cqh;height:50cqh"></div><div class="sc-pen" style="left:3%;top:82%;width:44cqh;rotate:10deg"></div><div class="sc-sticky" style="left:32%;top:52%;width:24cqh;height:24cqh;rotate:-8deg">Zadarmo<small>prvé stretnutie</small></div><div class="sc-phone" style="left:56%;top:3%;width:54cqh;height:94%;rotate:8deg"><div class="sc-screen"><p class="sc-label">Termín</p><p class="sc-big">Stretnutie</p><p class="sc-chip">Do hodiny</p><p class="sc-chip">Aj online</p><p class="sc-chip" style="opacity:.7">Zadarmo</p></div></div></div><i class="scene__blinds"></i></div></div>
             <span class="step__num">01</span>
             <h3>Stretnutie</h3>
             <p>Zadarmo, do hodiny. Spoznáme sa a zistíme, či chcete spolupracovať vy so mnou a ja s vami.</p>
           </li>
           <li class="step reveal">
+            <div class="step__media" aria-hidden="true"><div class="scene"><i class="scene__light"></i><div class="scene__stage"><span class="sc-paper" style="left:5%;top:6%;width:44%;height:90%;rotate:-6deg"><p class="sc-paper__head">CIELE<small>investovanie</small></p><ul class="sc-rows"><li><span>Dôchodok</span><b style="--w:80%"></b></li><li><span>Deti</span><b style="--w:60%"></b></li><li><span>Rezerva</span><b style="--w:44%"></b></li></ul></span><span class="sc-sticky" style="width:30cqh;height:30cqh;left:48%;top:12%;rotate:-6deg">Riziko?<small>koľko znesiete</small></span><span class="sc-coin" style="width:17cqh;height:17cqh;left:66%;top:48%">€</span><span class="sc-coin" style="width:17cqh;height:17cqh;left:71%;top:55%">€</span><span class="sc-coin" style="width:17cqh;height:17cqh;left:76%;top:48%">€</span></div><i class="scene__blinds"></i></div></div>
             <span class="step__num">02</span>
             <h3>Ciele a riziko</h3>
             <p>Zistíme, na čo investujete, na ako dlho a koľko kolísania ste ochotní uniesť.</p>
           </li>
           <li class="step reveal">
+            <div class="step__media" aria-hidden="true"><div class="scene"><i class="scene__light"></i><div class="scene__stage"><span class="sc-coin" style="width:17cqh;height:17cqh;left:4%;top:14%">€</span><span class="sc-coin" style="width:17cqh;height:17cqh;left:9%;top:21%">€</span><span class="sc-coin" style="width:17cqh;height:17cqh;left:14%;top:14%">€</span><span class="sc-calc" style="width:30cqh;height:46cqh;left:14%;top:46%;rotate:-12deg"><b>%</b><i></i></span><span class="sc-tablet" style="left:50%;top:6%;width:62cqh;height:88%;rotate:5deg"><span class="sc-screen sc-screen--tab"><p class="sc-label">Návrh</p><p class="sc-big">Portfólio</p><span class="sc-bars"><i style="height:30%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:88%"></i></span><p class="sc-axis"><span>dnes</span><span>o 20 rokov</span></p></span></span></div><i class="scene__blinds"></i></div></div>
             <span class="step__num">03</span>
             <h3>Návrh investovania</h3>
             <p>Pripravím návrh a vysvetlím ho. Rozhodnutie je vždy na vás.</p>
           </li>
           <li class="step reveal">
+            <div class="step__media" aria-hidden="true"><div class="scene scene--step04"><i class="scene__light"></i><div class="scene__stage"><div class="sc-paper" style="left:7%;top:5%;width:46%;height:92%;rotate:-5deg"><p class="sc-paper__head" style="justify-content:center">ZMLUVA</p><div class="sc-lines"><i style="width:94%"></i><i style="width:86%"></i><i style="width:90%"></i><i style="width:66%"></i><i style="width:92%"></i></div><svg class="sc-signature" viewBox="0 0 120 40"><path d="M4 30c8-2 12-22 18-22 5 0-4 26 2 26 5 0 8-16 13-16 4 0 1 12 6 12 6 0 9-10 14-10 4 0 3 8 8 8 9 0 20-6 30-8 8-1.5 14-1 20 0"/></svg><p class="sc-sign">podpis</p></div><div class="sc-pen" style="left:28%;top:70%;width:46cqh;rotate:-30deg"></div><div class="sc-phone" style="left:59%;top:4%;width:54cqh;height:92%;rotate:9deg"><div class="sc-screen"><p class="sc-label">Servis</p><p class="sc-big">1× ročne</p><p class="sc-chip">Kontrola</p><p class="sc-chip">Úpravy</p><p class="sc-chip" style="opacity:.7">Na telefóne</p></div></div></div><i class="scene__blinds"></i></div></div>
             <span class="step__num">04</span>
             <h3>Podpis a pravidelný servis</h3>
             <p>Podpis zmlúv a minimálne raz za rok servisné stretnutie.</p>
@@ -416,6 +414,7 @@
           <h2>Otázky o investovaní</h2>
           <span class="script-accent">rád odpoviem</span>
           <p class="text-muted">Nenašli ste odpoveď? <a href="#kontakt" class="link">Napíšte mi.</a></p>
+          <img class="faq__photo" src="/img/martin-ruky-800.webp" srcset="/img/martin-ruky-800.webp 800w, /img/martin-ruky-1600.webp 1600w" sizes="320px" width="1142" height="1600" loading="lazy" alt="Usmiaty Martin Juriga" />
         </div>
 
         <div class="faq__list">
@@ -478,7 +477,7 @@
                 martin.juriga@<wbr />merucompany.sk
               </a>
             </div>
-            <img class="contact__photo" src="/img/martin-sedi-800.webp" srcset="/img/martin-sedi-800.webp 800w, /img/martin-sedi-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 420px" width="1064" height="1600" loading="lazy" alt="Martin Juriga" style="object-position:50% 38%" />
+            <img class="contact__photo" src="/img/martin-terasa-vyrez.jpg" sizes="(max-width: 900px) 90vw, 420px" width="612" height="459" loading="lazy" alt="Martin Juriga na terase s výhľadom na hory" />
           </div>
 
           <form class="form" id="contact-form" novalidate>

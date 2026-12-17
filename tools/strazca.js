@@ -124,6 +124,7 @@ ${range('left', 'Zostávajúca splatnosť', 3, 30, 1, 25)}
           <h2>Otázky o konci fixácie</h2>
           <span class="script-accent">rád odpoviem</span>
           <p class="text-muted">Nenašli ste odpoveď? <a href="#kontakt" class="link">Napíšte mi.</a></p>
+          <img class="faq__photo" src="/img/martin-ruky-800.webp" srcset="/img/martin-ruky-800.webp 800w, /img/martin-ruky-1600.webp 1600w" sizes="320px" width="1142" height="1600" loading="lazy" alt="Usmiaty Martin Juriga" />
         </div>
         <div class="faq__list">
 ${FAQ.map(([q, a], i) => `          <details class="faq__item reveal"${i ? '' : ' open'}>
